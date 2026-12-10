@@ -161,6 +161,8 @@ function officialSnow(a){
   const c=[]; if(s.snow_low!=null)c.push([s.snow_low,s.snow_low_alt]); if(s.snow_top!=null)c.push([s.snow_top,s.snow_top_alt]);
   if(!c.length) return null;
   c.sort((x,y)=>Math.abs((x[1]||a.ele)-a.ele)-Math.abs((y[1]||a.ele)-a.ele));
+  // nur übernehmen, wenn der Messpunkt nahe an der Loipe liegt (max. 250 m Höhenunterschied)
+  if(c[0][1] && Math.abs(c[0][1]-a.ele)>250) return null;
   return {cm:c[0][0],alt:c[0][1]};
 }
 
@@ -283,7 +285,7 @@ function showDetail(id){
      <div><small>Letzter Schneefall</small><b>${ls?esc(ls.txt):"–"}</b></div>
    </div>
    <p class="note" style="margin-top:0">${tech}${a.night?` · Nachtloipe ${a.night} km`:""}<br>${srcTxt}
-   ${o?`<br>Offizielle Schneehöhe ${o.cm} cm${o.alt?` auf ${o.alt} m`:""}${s.snow_top!=null&&s.snow_low!=null?` (Ort ${s.snow_low} cm / oben ${s.snow_top} cm)`:""}`:""}
+   ${s&&(s.snow_low!=null||s.snow_top!=null)?`<br>Offizielle Schneehöhe: ${[s.snow_low!=null?`${s.snow_low} cm auf ${s.snow_low_alt} m`:"",s.snow_top!=null?`${s.snow_top} cm auf ${s.snow_top_alt} m`:""].filter(Boolean).join(" · ")}${o?"":" (zu weit von der Loipenhöhe entfernt, daher Modell)"}`:""}
    ${m?`<br>Modell: ${m.sd??"–"} cm Schnee auf ${a.ele} m · Neuschnee letzte 7 Tage ${m.sum7} cm`:""}</p>
    ${m?`<h4>Wetter nächste 7 Tage</h4><div class="fc">${fc}</div>
    <h4>Neuschnee der letzten 30 Tage (Modell)</h4><div class="bars">${bars}</div><div class="cap"><span>vor 30 Tagen</span><span>heute</span></div>`
