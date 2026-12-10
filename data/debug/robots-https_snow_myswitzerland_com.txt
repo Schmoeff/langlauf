@@ -1,0 +1,4 @@
+HTTP 200
+User-agent: *
+Disallow: /*?*noidx=
+Sitemap: https://snow.myswitzerland.com/sitemapindex.xml

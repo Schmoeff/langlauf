@@ -1,0 +1,36 @@
+HTTP 200
+User-Agent: GPTBot
+User-Agent: ChatGPT-User
+User-Agent: OAI-SearchBot
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: Claude-SearchBot
+User-Agent: anthropic-ai
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: meta-externalagent
+User-Agent: meta-externalfetcher
+User-Agent: meta-webindexer
+User-Agent: Bytespider
+User-Agent: CCBot
+User-Agent: Amazonbot
+User-Agent: cohere-ai
+User-Agent: MistralAI-User
+User-Agent: DuckAssistBot
+User-Agent: Diffbot
+User-Agent: AI2Bot
+Disallow: /
+
+User-Agent: SkiscoutBot
+Disallow: /
+
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /signin
+Disallow: /embed/
+
+Sitemap: https://www.loipen.net/sitemap.xml

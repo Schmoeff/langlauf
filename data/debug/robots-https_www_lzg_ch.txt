@@ -1,0 +1,12 @@
+HTTP 200
+User-agent: *
+Disallow: /app/
+Disallow: /j/
+Allow: /app/module/webproduct/goto/
+Allow: /app/download/
+Crawl-Delay: 5
+Sitemap: https://www.lzg.ch/sitemap.xml
+
+User-agent: MJ12bot
+User-agent: AhrefsBot
+Disallow: /

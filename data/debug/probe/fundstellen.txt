@@ -1,2 +1,43 @@
-https://www.lzg.ch/: robots.txt verbietet https://www.lzg.ch/
-https://www.loipen.net/embed/gantrisch: robots.txt verbietet https://www.loipen.net/embed/gantrisch
+== https://www.lzg.ch/ (121967 Zeichen)
+  src: https://assets.jimstatic.com/ckies.js.c52961c41c57a9b4f804.js
+  src: https://assets.jimstatic.com/cookieControl.js.0c7250f3957d0aebc70e.js
+  src: https://assets.jimstatic.com/web.js.6925417de599e79e0270.js
+  src: https://assets.jimstatic.com/at.js.619d00f8aa071522cb43.js
+  src: https://www.loipen.net/embed/gantrisch
+  src: https://widgets.regiondo.net/catalog/v1/catalog-widget.min.js
+  url im Text: http://www.loipen-schweiz.ch
+  url im Text: https://biketom64.github.io/lzg-loipen-gpx/
+  url im Text: https://biketom64.github.io/lzg-loipen-gpx/rental.json
+  url im Text: https://biketom64.github.io/lzg-loipen-gpx/status.json
+  url im Text: https://biketom64.github.io/lzg-loipen-gpx/weather.json
+  url im Text: https://www.loipen.net/embed/gantrisch
+== https://www.loipen.net/embed/gantrisch (23025 Zeichen)
+  src: https://www.loipen.net/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js
+  src: https://www.loipen.net/_next/static/chunks/7631-73b7159a89cec8ab.js
+  src: https://www.loipen.net/_next/static/chunks/main-app-a26b292d8ae48869.js
+  src: https://www.loipen.net/_next/static/chunks/3399-2d899ad5f7ad5304.js
+  src: https://www.loipen.net/_next/static/chunks/1991-7dd151b0875deaca.js
+  src: https://www.loipen.net/_next/static/chunks/7068-10a6ab36ce529827.js
+  src: https://www.loipen.net/_next/static/chunks/app/(pages)/layout-c791bbc6c91440dd.js
+  src: https://www.loipen.net/_next/static/chunks/app/(pages)/%5Bdomain%5D/%5Blang%5D/layout-05c2784139c60662.js
+  src: https://www.loipen.net/_next/static/chunks/5403-5b420793bab93b27.js
+  src: https://www.loipen.net/_next/static/chunks/6031-02a5ea294d2797e9.js
+  src: https://www.loipen.net/_next/static/chunks/6144-e28f77a29b852ae4.js
+  src: https://www.loipen.net/_next/static/chunks/7855-a4dde39b4afacbdb.js
+  src: https://www.loipen.net/_next/static/chunks/6723-4ed908ed93dbc620.js
+  src: https://www.loipen.net/_next/static/chunks/355-ff7f25c49f5b08f6.js
+  src: https://www.loipen.net/_next/static/chunks/4193-b156b408422f7759.js
+  src: https://www.loipen.net/_next/static/chunks/7004-e2cb9b428d8e781b.js
+  src: https://www.loipen.net/_next/static/chunks/5159-6a110067d59cf1e2.js
+  src: https://www.loipen.net/_next/static/chunks/5239-565d14304b7ab0c2.js
+  src: https://www.loipen.net/_next/static/chunks/301-8bed4815c5d8ef33.js
+  src: https://www.loipen.net/_next/static/chunks/4981-3cf080d247c44ea8.js
+  src: https://www.loipen.net/_next/static/chunks/5279-2f5a8277ed7f2ddb.js
+  src: https://www.loipen.net/_next/static/chunks/9651-ed0515c842431a93.js
+  src: https://www.loipen.net/_next/static/chunks/7727-bff800bea5e58b19.js
+  src: https://www.loipen.net/_next/static/chunks/9972-c3289b230fa72fb7.js
+  src: https://www.loipen.net/_next/static/chunks/1734-9a75c3292a2b51bc.js
+  src: https://www.loipen.net/_next/static/chunks/app/(pages)/%5Bdomain%5D/%5Blang%5D/(map)/layout-dec94756900dc25a.js
+  src: https://www.loipen.net/_next/static/chunks/polyfills-42372ed130431b0a.js
+  src: https://www.loipen.net/_next/static/chunks/webpack-434c29e5d33f10bb.js
+    in Script: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams
