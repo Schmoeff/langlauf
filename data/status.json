@@ -1,6 +1,86 @@
 {
- "updated": "2026-12-10T21:25+01:00",
+ "updated": "2026-12-10T21:49+01:00",
  "areas": {
+  "gantrisch": {
+   "source": "Langlaufzentrum Gantrisch",
+   "urls": [
+    "https://www.lzg.ch/"
+   ],
+   "sectors": [
+    {
+     "name": "Sektor Blockhaus: Selital-Holzerweg-Brügelweg-Burst-Pfyffe",
+     "klassisch": "fahrbar",
+     "skating": "mittel",
+     "km": 10.0,
+     "bemerkung": "Pfyffe nur Skating"
+    },
+    {
+     "name": "Sektor Ottenleue: Aufstieg Pfyffe - Ottenleue Burst",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 3.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Strasse: Süftenen - Untere Gantrischhütte",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 7.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Höll: Höll Loipe",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 4.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Grönegg: Grön Loipe",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 2.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Sortel: Sortel Loipe",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 4.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Gurnigel: Panzerplatte inkl. Verbindung",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 2.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Lischboden: Lischboden Schüpfenfluh Nord",
+     "klassisch": "fahrbar",
+     "skating": "mittel",
+     "km": 3.0,
+     "bemerkung": ""
+    },
+    {
+     "name": "Sektor Wasserscheide: alle Loipen Schüpfenfluh",
+     "klassisch": "geschlossen",
+     "skating": "geschlossen",
+     "km": 10.0,
+     "bemerkung": "nur Chaltweh Skating machbar, über Schüpfefluh Aufstieg"
+    }
+   ],
+   "open_cl": 13.0,
+   "total_cl": 45.0,
+   "open_sk": 13.0,
+   "total_sk": 45.0,
+   "open_km": 13.0,
+   "total_km": 45.0,
+   "status": "offen",
+   "report_date": "10.12.2026",
+   "report_time": "19:56"
+  },
   "heimenschwand": {
    "source": "MySwitzerland",
    "urls": [
