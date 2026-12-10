@@ -1,0 +1,2 @@
+https://www.lzg.ch/: robots.txt verbietet https://www.lzg.ch/
+https://www.loipen.net/embed/gantrisch: robots.txt verbietet https://www.loipen.net/embed/gantrisch
