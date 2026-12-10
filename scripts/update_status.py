@@ -8,7 +8,7 @@ Das Skript fragt vor jedem Abruf die robots.txt der Seite ab und lässt
 Seiten aus, die das automatische Auslesen verbieten.
 Nur Python-Standardbibliothek, keine Installation nötig.
 """
-import html, json, re, sys, time, urllib.request, urllib.robotparser
+import html, json, re, sys, time, urllib.error, urllib.request, urllib.robotparser
 from datetime import datetime, date, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,14 +25,25 @@ TZ = ZoneInfo("Europe/Zurich")
 
 _robots = {}
 def allowed(url):
+    """robots.txt selbst laden, Ergebnis protokollieren und auswerten."""
     host = re.match(r"https?://[^/]+", url).group(0)
     if host not in _robots:
-        rp = urllib.robotparser.RobotFileParser(host + "/robots.txt")
+        rp, info = None, ""
         try:
-            rp.read()
+            req = urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode("utf-8", "replace")
+            info = f"HTTP 200\n{body}"
+            rp = urllib.robotparser.RobotFileParser(); rp.parse(body.splitlines())
+        except urllib.error.HTTPError as e:
+            info = f"HTTP {e.code}"
+            if 400 <= e.code < 500 and e.code not in (401, 403):   # keine robots.txt = alles erlaubt
+                rp = urllib.robotparser.RobotFileParser(); rp.parse([])
         except Exception as e:
-            print(f"  robots.txt von {host} nicht lesbar ({e}) – überspringe sicherheitshalber")
-            rp = None
+            info = f"Fehler: {e}"
+        DEBUG.mkdir(parents=True, exist_ok=True)
+        (DEBUG / ("robots-" + re.sub(r"\W+", "_", host) + ".txt")).write_text(info[:5000], encoding="utf-8")
+        print(f"  robots.txt {host}: {info.splitlines()[0] if info else '?'}")
         _robots[host] = rp
     rp = _robots[host]
     return bool(rp) and rp.can_fetch(UA, url)
