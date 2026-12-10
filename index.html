@@ -116,6 +116,8 @@ legend{font-weight:600;padding:0 6px}
 .links a.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .note{font-size:12px;color:var(--mute);margin-top:10px}
 h4{margin:16px 0 6px;font-size:15px}
+.sec{width:100%;border-collapse:collapse;font-size:14px}.sec th{text-align:left;font-size:12px;color:var(--mute);padding:4px 6px;border-bottom:1px solid var(--line)}.sec td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.sec .r{text-align:right}.sec small{color:var(--mute)}
+.pill{display:inline-block;color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;border-radius:4px;padding:2px 6px;white-space:nowrap}
 </style>
 <section id="det" aria-live="polite"></section>
 
@@ -128,6 +130,8 @@ const ST = {
   saisonstart:["Saisonstart","var(--soon)","#6b7fd7"], "":["keine Meldung","var(--unk)","#8a97a8"]};
 const WC = c => c==null?"–":c===0?"Klar":c<=1?"Meist klar":c===2?"Teils bewölkt":c===3?"Bedeckt":c<=48?"Nebel":c<=55?"Niesel":c<=57?"Gefr. Niesel":c===61?"Leichter Regen":c<=65?"Regen":c<=67?"Gefr. Regen":c===71?"Leichter Schnee":c===73?"Schnee":c===75?"Starker Schnee":c===77?"Schneegriesel":c<=82?"Regenschauer":c<=86?"Schneeschauer":"Gewitter";
 const COND = {"very good":"sehr gut",good:"gut","fair-good":"mittel bis gut",fair:"mittel",poor:"schlecht",closed:"geschlossen","no info":"keine Angabe","end of season":"Saisonende"};
+const PILL={geschlossen:"#c62828",fahrbar:"#e08a00",mittel:"#d9b400",gut:"#1f9d55","sehr gut":"#1f9d55"};
+function pill(v){v=String(v||"–");return `<span class="pill" style="background:${PILL[v]||"#8a97a8"}">${esc(v)}</span>`}
 const TAGE = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 const LS_WX="llbern-wx-v2";
 let AREAS=[], STATUS={areas:{}}, wx=null, selId=null, markers={};
@@ -269,7 +273,7 @@ function showDetail(id){
     bars=past.map(x=>`<i style="height:${(x.s/mx*100).toFixed(0)}%" title="${esc(x.t)}: ${x.s.toFixed(1)} cm"></i>`).join("");
   }
   const enc=encodeURIComponent, srcUrl=s?.urls?.[0];
-  const rep = srcUrl || "https://www.google.com/search?q="+enc("Loipenbericht "+a.name);
+  const rep = srcUrl || a.rep || "https://www.google.com/search?q="+enc("Loipenbericht "+a.name);
   const cam = "https://www.google.com/search?q="+enc("Webcam Langlauf "+a.name);
   const stTxt = k==="offen"?`${s.open_km} / ${totalKm(a)} km offen`:k==="saisonstart"?`Saisonstart ${esc(s.season_start)}`:ST[k][0];
   const tech = s && s.total_cl!=null ? `Klassisch ${s.open_cl}/${s.total_cl} km · Skating ${s.open_sk}/${s.total_sk} km` : `Loipen klassisch ${a.cl} km · Skating ${a.sk} km (Stammdaten)`;
@@ -290,6 +294,9 @@ function showDetail(id){
    ${m?`<h4>Wetter nächste 7 Tage</h4><div class="fc">${fc}</div>
    <h4>Neuschnee der letzten 30 Tage (Modell)</h4><div class="bars">${bars}</div><div class="cap"><span>vor 30 Tagen</span><span>heute</span></div>`
    :`<p class="note">Wetterdaten noch nicht geladen.</p>`}
+   ${s?.sectors?.length?`<h4>Sektoren (${esc(s.source)})</h4><table class="sec stack"><thead><tr><th>Sektor</th><th>Klassisch</th><th>Skating</th><th>km</th></tr></thead><tbody>
+     ${s.sectors.map(x=>`<tr><td>${esc(x.name.replace(/^Sektor\s*/,""))}${x.bemerkung?`<br><small>${esc(x.bemerkung)}</small>`:""}</td><td>${pill(x.klassisch)}</td><td>${pill(x.skating)}</td><td class="r">${esc(x.km)}</td></tr>`).join("")}
+   </tbody></table>`:""}
    <div class="links"><a href="${esc(rep)}" target="_blank" rel="noopener">Loipenbericht</a><a class="alt" href="${esc(cam)}" target="_blank" rel="noopener">Webcam suchen</a></div>`;
   det.classList.add("open");
   document.getElementById("close").onclick=()=>{det.classList.remove("open");selId=null;render()};
