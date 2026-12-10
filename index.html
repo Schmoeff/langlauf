@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Langlauf Kanton Bern</title>
+<title>Langlauf Bern & Wallis</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ header p{margin:2px 0 0;color:var(--mute);font-size:14px}
 </style>
 <header>
   <div>
-    <h1>Langlauf Kanton Bern</h1>
+    <h1>Langlauf Bern &amp; Wallis</h1>
     <p id="sub">Loipenstatus automatisch jeden Morgen · Wetter live von Open-Meteo</p>
   </div>
   <div class="upd"><span id="updInfo">Lade Daten …</span><button class="btn" id="reload">Jetzt aktualisieren</button></div>
@@ -52,13 +52,20 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;hei
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 #list{overflow-y:auto;flex:1}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto 58px 62px;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
 .it:hover,.it.sel{background:var(--card)}
 .it.sel{box-shadow:inset 4px 0 0 var(--acc)}
 .it h3{font-size:18px}
-.it .sub{grid-column:2;font-size:13px;color:var(--mute)}
-.it .snow{grid-row:1/3;grid-column:3;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.it .sub{grid-column:2/-1;font-size:13px;color:var(--mute)}
+.it .snow{grid-column:5;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
 .it .snow b{display:block;font-size:18px;color:var(--snow)}
+.wxi{display:flex;gap:2px}.wxi svg{width:24px;height:24px}
+.fogc{font-size:12px;line-height:1.15;text-align:center;color:var(--mute)}.fogc.up{color:#b07800;font-weight:600}.fogc.in{color:#5b6b7f}
+.lh{display:grid;grid-template-columns:auto minmax(0,1fr) auto 58px 62px;gap:2px 10px;padding:6px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.lh span:nth-child(3){width:76px;text-align:center}.lh span:nth-child(4),.lh span:nth-child(5){text-align:center}
+#fogbar{padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#fff7e0,transparent)}
+@media (prefers-color-scheme:dark){#fogbar{background:linear-gradient(90deg,#3a3420,transparent)}}
+.fc .ic svg{width:30px;height:30px}
 @media(max-width:860px){main{grid-template-columns:1fr;height:auto}#map{height:52vh}#side{border-left:0}#list{overflow:visible}}
 </style>
 <main>
@@ -82,6 +89,8 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;hei
       <span><i class="dot" style="background:var(--soon)"></i>Saisonstart angekündigt</span>
       <span><i class="dot" style="background:var(--unk)"></i>keine Meldung</span>
     </div>
+    <div id="fogbar">Hochnebel-Prognose wird berechnet …</div>
+    <div class="lh"><span style="width:14px"></span><span>Gebiet</span><span>Heute · Mo · Di</span><span>Hochnebel</span><span>Schnee</span></div>
     <div id="list"></div>
   </aside>
 </main>
@@ -119,6 +128,13 @@ h4{margin:16px 0 6px;font-size:15px}
 .sec{width:100%;border-collapse:collapse;font-size:14px}.sec th{text-align:left;font-size:12px;color:var(--mute);padding:4px 6px;border-bottom:1px solid var(--line)}.sec td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.sec .r{text-align:right}.sec small{color:var(--mute)}
 .pill{display:inline-block;color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;border-radius:4px;padding:2px 6px;white-space:nowrap}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-sun" viewBox="0 0 32 32"><g stroke="#f2a900" stroke-width="2.2" stroke-linecap="round"><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.8 2.8M22.8 22.8l2.8 2.8M6.4 25.6l2.8-2.8M22.8 9.2l2.8-2.8"/></g><circle cx="16" cy="16" r="6.5" fill="#ffc21a"/></symbol>
+ <symbol id="i-partly" viewBox="0 0 32 32"><g stroke="#f2a900" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M3.5 11h3M5.9 4.9l2.1 2.1M18.1 4.9 16 7"/></g><circle cx="12" cy="11" r="5" fill="#ffc21a"/><path d="M10 27h15a5 5 0 0 0 0-10 7 7 0 0 0-13.3 2.2A4 4 0 0 0 10 27z" fill="#e9eef4" stroke="#9aa8b8" stroke-width="1.3"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 32 32"><path d="M8 25h17a6 6 0 0 0 0-12 8.5 8.5 0 0 0-16.2 2.6A4.8 4.8 0 0 0 8 25z" fill="#c9d3de" stroke="#7d8b9b" stroke-width="1.3"/></symbol>
+ <symbol id="i-rain" viewBox="0 0 32 32"><path d="M8 20h17a6 6 0 0 0 0-12 8.5 8.5 0 0 0-16.2 2.6A4.8 4.8 0 0 0 8 20z" fill="#b8c3cf" stroke="#6e7d8e" stroke-width="1.3"/><g stroke="#2f6fb3" stroke-width="2.2" stroke-linecap="round"><path d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4"/></g></symbol>
+ <symbol id="i-snow" viewBox="0 0 32 32"><path d="M8 19h17a6 6 0 0 0 0-12 8.5 8.5 0 0 0-16.2 2.6A4.8 4.8 0 0 0 8 19z" fill="#dfe6ee" stroke="#7d8b9b" stroke-width="1.3"/><g fill="#4b8fd6"><circle cx="10" cy="24" r="2"/><circle cx="16" cy="27" r="2"/><circle cx="22" cy="24" r="2"/></g></symbol>
+</svg>
 <section id="det" aria-live="polite"></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -133,6 +149,10 @@ const COND = {"very good":"sehr gut",good:"gut","fair-good":"mittel bis gut",fai
 const PILL={geschlossen:"#c62828",fahrbar:"#e08a00",mittel:"#d9b400",gut:"#1f9d55","sehr gut":"#1f9d55"};
 function pill(v){v=String(v||"–");return `<span class="pill" style="background:${PILL[v]||"#8a97a8"}">${esc(v)}</span>`}
 const TAGE = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+// Wetter in 5 Kategorien
+const CAT={sun:["i-sun","sehr sonnig"],partly:["i-partly","sonnig mit etwas Bewölkung"],cloud:["i-cloud","bewölkt"],rain:["i-rain","Regen"],snow:["i-snow","Schnee"]};
+function cat(c){if(c==null)return null;if(c<=1)return"sun";if(c===2)return"partly";if(c<=48)return"cloud";if((c>=71&&c<=77)||c===85||c===86)return"snow";return"rain"}
+function icon(c,day){const k=cat(c);if(!k)return'<svg></svg>';return `<svg role="img" aria-label="${day?day+": ":""}${CAT[k][1]}"><title>${day?day+": ":""}${CAT[k][1]}</title><use href="#${CAT[k][0]}"/></svg>`}
 const LS_WX="llbern-wx-v2";
 let AREAS=[], STATUS={areas:{}}, wx=null, selId=null, markers={};
 
@@ -189,13 +209,64 @@ async function fetchWx(force){
     const r = await fetch("https://api.open-meteo.com/v1/forecast?"+p);
     if(!r.ok) throw new Error("HTTP "+r.status);
     let j = await r.json(); if(!Array.isArray(j)) j=[j];
-    wx = {ts:Date.now(), ids:AREAS.map(a=>a.id).join(), data:j.map(slim)};
+    let fog=null; try{fog=await fetchFog()}catch(e){console.log("Hochnebel:",e)}
+    wx = {ts:Date.now(), ids:AREAS.map(a=>a.id).join(), data:j.map(slim), fog};
     save(LS_WX, wx);
   }catch(e){
     if(cached && cached.ids===AREAS.map(a=>a.id).join()) wx=cached;
     else setInfo("Wetterdaten nicht erreichbar ("+e.message+")");
   }
   render();
+}
+/* ---------- Hochnebel (Region Bern, Druckflächen aus dem Wettermodell) ---------- */
+const LV=[1000,975,950,925,900,850,800,700];
+async function fetchFog(){
+  const v=["cloud_cover_low"];
+  LV.forEach(l=>v.push(`relative_humidity_${l}hPa`,`temperature_${l}hPa`,`geopotential_height_${l}hPa`,`cloud_cover_${l}hPa`));
+  const p=new URLSearchParams({latitude:"46.95",longitude:"7.45",hourly:v.join(","),forecast_days:"3",timezone:"Europe/Zurich"});
+  const r=await fetch("https://api.open-meteo.com/v1/forecast?"+p); if(!r.ok) throw new Error("HTTP "+r.status);
+  const h=(await r.json()).hourly, days={};
+  h.time.forEach((t,i)=>{
+    const hr=+t.slice(11,13); if(hr<8||hr>15) return;           // Tagesstunden fürs Langlaufen
+    const top=fogTop(h,i), d=t.slice(0,10);
+    (days[d]=days[d]||[]).push(top);
+  });
+  return Object.entries(days).map(([d,arr])=>{
+    const tops=arr.filter(x=>x!=null).sort((a,b)=>a-b);
+    const share=tops.length/arr.length;
+    return {d, share:Math.round(share*100), top: share>=0.5 ? Math.round(tops[Math.floor(tops.length/2)]/50)*50 : null};
+  });
+}
+// Obergrenze einer feuchten, wolkigen Bodenschicht unter einer Inversion (sonst null)
+function fogTop(h,i){
+  if((h.cloud_cover_low[i]??0)<60) return null;
+  const L=LV.map(l=>({z:h[`geopotential_height_${l}hPa`][i],rh:h[`relative_humidity_${l}hPa`][i],t:h[`temperature_${l}hPa`][i],cc:h[`cloud_cover_${l}hPa`][i]}))
+            .filter(x=>x.z!=null&&x.rh!=null&&x.z>=500);              // über dem Mittelland-Boden (~550 m)
+  if(L.length<3) return null;
+  const wet=x=>x.rh>=90||(x.cc??0)>=60;
+  if(!wet(L[0])) return null;                                          // muss am Boden beginnen
+  let k=0; while(k+1<L.length&&wet(L[k+1])) k++;
+  if(k+1>=L.length) return null;
+  const top=L[k], above=L.slice(k+1,k+3);
+  if(L[k].z>2200) return null;                                         // zu hoch: eher allgemeine Bewölkung
+  if(!above.some(x=>x.rh<75)) return null;                             // darüber muss es trocken sein
+  if(!above.some(x=>x.t>top.t-0.5)) return null;                       // Inversion: oben nicht kälter
+  const nx=L[k+1], f=Math.max(0,Math.min(1,(top.rh-90)/Math.max(1,top.rh-nx.rh)));
+  return top.z+f*(nx.z-top.z);
+}
+function fogFor(a,dayIdx){
+  if(a.nebel===false) return {cls:"",txt:"–",title:"Hochnebel betrifft vor allem das Mittelland"};
+  const f=wx?.fog?.[dayIdx]; if(!f) return {cls:"",txt:"–",title:"keine Prognose"};
+  if(f.top==null) return {cls:"",txt:"kein",title:"kein Hochnebel erwartet"};
+  if(a.ele>=f.top+100) return {cls:"up",txt:"darüber",title:`Loipe (${a.ele} m) über dem Hochnebel (bis ca. ${f.top} m)`};
+  if(a.ele<=f.top-100) return {cls:"in",txt:"im Nebel",title:`Loipe (${a.ele} m) im Hochnebel (bis ca. ${f.top} m)`};
+  return {cls:"in",txt:"Grenze",title:`Loipe (${a.ele} m) nahe der Nebelobergrenze (ca. ${f.top} m)`};
+}
+function fogBar(){
+  const el=document.getElementById("fogbar"), F=wx?.fog;
+  if(!F){el.textContent="Hochnebel-Prognose nicht verfügbar";return}
+  const name=(d,i)=>i===0?"Heute":i===1?"Morgen":TAGE[parseDay(d).getDay()];
+  el.innerHTML="<b>Hochnebel Mittelland:</b> "+F.slice(0,3).map((f,i)=>`${name(f.d,i)} ${f.top?`Obergrenze ca. <b>${f.top} m</b>`:"kein Hochnebel"}`).join(" · ");
 }
 function slim(o){
   const d=o.daily, h=o.hourly, now=new Date();
@@ -226,7 +297,7 @@ function lastSnow(a,i){
 }
 
 /* ---------- Karte ---------- */
-const map = L.map("map",{zoomSnap:.5}).setView([46.75,7.6],9);
+const map = L.map("map",{zoomSnap:.5}).setView([46.55,7.55],8.5);
 L.tileLayer("https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/{z}/{x}/{y}.jpeg",
   {maxZoom:17,attribution:'&copy; <a href="https://www.swisstopo.admin.ch/">swisstopo</a> · Loipen: <a href="https://snow.myswitzerland.com/">MySwitzerland</a> · Wetter: <a href="https://open-meteo.com/">Open-Meteo</a>'}).addTo(map);
 L.circleMarker(BELP,{radius:6,color:"#fff",weight:2,fillColor:"#d52b1e",fillOpacity:1}).addTo(map).bindTooltip("Belp (Zuhause)");
@@ -234,17 +305,28 @@ function snowRing(cm){return cm==null?"#ffffff":cm>=30?"#2f6fb3":cm>=10?"#86b4e6
 
 /* ---------- Liste ---------- */
 const regSel=document.getElementById("region");
+function wxIcons(i){
+  const m=metrics(i); if(!m) return "";
+  const s=m.ti<0?0:m.ti, out=[];
+  for(let k=s;k<Math.min(s+3,m.w.t.length);k++) out.push(icon(m.w.wc[k],k===s?"Heute":TAGE[parseDay(m.w.t[k]).getDay()]));
+  return out.join("");
+}
 function render(){
+  if(wx) fogBar();
+  const lh=document.querySelector(".lh span:nth-child(3)");
+  if(lh){const d=new Date();lh.textContent="Heute · "+TAGE[(d.getDay()+1)%7]+" · "+TAGE[(d.getDay()+2)%7]}
   if(!AREAS.length) return;
   const q=document.getElementById("q").value.trim().toLowerCase(), reg=regSel.value, sort=document.getElementById("sort").value;
   let rows=AREAS.map((a,i)=>({a,i,sn:snowOf(a,i),ls:lastSnow(a,i)})).filter(r=>(!reg||r.a.region===reg)&&(!q||r.a.name.toLowerCase().includes(q)));
   const by={open:r=>-openSort(r.a),dist:r=>r.a.dist,snow:r=>-(r.sn?.cm??-1),last:r=>r.ls?.date?-r.ls.date:9e15,km:r=>-totalKm(r.a),name:r=>r.a.name};
   rows.sort((x,y)=>{const f=by[sort],a=f(x),b=f(y);return typeof a==="string"?a.localeCompare(b,"de"):a-b});
-  document.getElementById("list").innerHTML = rows.length ? rows.map(({a,sn,ls})=>`
+  document.getElementById("list").innerHTML = rows.length ? rows.map(({a,i,sn,ls})=>`
     <button class="it${a.id===selId?" sel":""}" data-id="${esc(a.id)}">
       <i class="dot" style="background:${ST[stKey(a)][1]};width:14px;height:14px"></i>
       <h3>${esc(a.name)}</h3>
-      <span class="snow"><b>${sn?sn.cm+" cm":"–"}</b>Schnee ${sn?.src==="Modell"?"(Modell)":""}</span>
+      <span class="wxi">${wxIcons(i)}</span>
+      <span class="fogc ${fogFor(a,0).cls}" title="${esc(fogFor(a,0).title)}">${esc(fogFor(a,0).txt)}</span>
+      <span class="snow"><b>${sn?sn.cm+" cm":"–"}</b>${sn?.src==="Modell"?"Modell":"offiziell"}</span>
       <span class="sub">${Math.round(a.dist)} km ab Belp · ${esc(openText(a))} · Schnee ${ls?esc(ls.txt):"–"}</span>
     </button>`).join("") : `<p style="padding:16px;color:var(--mute)">Kein Gebiet gefunden.</p>`;
   AREAS.forEach((a,i)=>{
@@ -266,7 +348,7 @@ function showDetail(id){
     const w=m.w, start=m.ti<0?w.t.length-7:m.ti;
     for(let j=start;j<Math.min(start+7,w.t.length);j++){
       const d=parseDay(w.t[j]);
-      fc+=`<div><div class="d">${j===m.ti?"Heute":TAGE[d.getDay()]}</div><div class="w">${WC(w.wc[j])}</div>
+      fc+=`<div><div class="d">${j===m.ti?"Heute":TAGE[d.getDay()]}</div><div class="ic">${icon(w.wc[j])}</div><div class="w">${WC(w.wc[j])}</div>
         <div>${Math.round(w.tn[j])}° / ${Math.round(w.tx[j])}°</div><div class="s">${w.sf[j]>=0.5?Math.round(w.sf[j])+" cm":"–"}</div></div>`;
     }
     const past=w.t.map((t,j)=>({t,s:w.sf[j]||0,j})).filter(x=>m.ti<0||x.j<=m.ti).slice(-30), mx=Math.max(5,...past.map(x=>x.s));
@@ -290,6 +372,7 @@ function showDetail(id){
    </div>
    <p class="note" style="margin-top:0">${tech}${a.night?` · Nachtloipe ${a.night} km`:""}<br>${srcTxt}
    ${s&&(s.snow_low!=null||s.snow_top!=null)?`<br>Offizielle Schneehöhe: ${[s.snow_low!=null?`${s.snow_low} cm auf ${s.snow_low_alt} m`:"",s.snow_top!=null?`${s.snow_top} cm auf ${s.snow_top_alt} m`:""].filter(Boolean).join(" · ")}${o?"":" (zu weit von der Loipenhöhe entfernt, daher Modell)"}`:""}
+   ${a.nebel!==false&&wx?.fog?`<br>Hochnebel: ${wx.fog.slice(0,3).map((f,j)=>`${j===0?"heute":j===1?"morgen":TAGE[parseDay(f.d).getDay()]} ${esc(fogFor(a,j).title)}`).join(" · ")}`:""}
    ${m?`<br>Modell: ${m.sd??"–"} cm Schnee auf ${a.ele} m · Neuschnee letzte 7 Tage ${m.sum7} cm`:""}</p>
    ${m?`<h4>Wetter nächste 7 Tage</h4><div class="fc">${fc}</div>
    <h4>Neuschnee der letzten 30 Tage (Modell)</h4><div class="bars">${bars}</div><div class="cap"><span>vor 30 Tagen</span><span>heute</span></div>`
