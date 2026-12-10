@@ -110,6 +110,41 @@ def combine(area, reps):
         res["status"] = "keine Meldung"
     return res
 
+
+PROBE_URLS = ["https://www.lzg.ch/", "https://www.loipen.net/embed/gantrisch"]
+
+def probe_gantrisch():
+    """Erkundung: Woher lädt lzg.ch die Loipentabelle? Speichert Rohdaten nach data/debug/probe."""
+    from urllib.parse import urljoin
+    pdir = DEBUG / "probe"; pdir.mkdir(parents=True, exist_ok=True)
+    found = []
+    for i, url in enumerate(PROBE_URLS):
+        try:
+            page = get(url)
+        except Exception as e:
+            found.append(f"{url}: {e}"); continue
+        (pdir / f"page{i}.html").write_text(page, encoding="utf-8")
+        found.append(f"== {url} ({len(page)} Zeichen)")
+        srcs = re.findall(r'<(?:script|iframe)[^>]+src=["\']([^"\']+)', page, re.I)
+        found += ["  src: " + urljoin(url, x) for x in srcs]
+        found += ["  url im Text: " + x for x in sorted(set(re.findall(r'https?://[^"\'\s<>()]+', page)))
+                  if re.search(r"json|api|loip|sheet|csv|data|embed", x, re.I)]
+        for j, src in enumerate(srcs):
+            full = urljoin(url, src)
+            if not re.search(r"lzg|loipen|gantrisch", full, re.I) and not src.startswith("/"):
+                continue
+            try:
+                js = get(full)
+            except Exception as e:
+                found.append(f"  {full}: {e}"); continue
+            (pdir / f"page{i}-script{j}.txt").write_text(js[:300000], encoding="utf-8")
+            found += ["    in Script: " + x for x in sorted(set(re.findall(r'https?://[^"\'\s<>()`]+', js)))
+                      if re.search(r"json|api|loip|sheet|csv|data", x, re.I)][:40]
+            time.sleep(1)
+        time.sleep(2)
+    (pdir / "fundstellen.txt").write_text("\n".join(found), encoding="utf-8")
+    print("\n".join(found))
+
 def main():
     DEBUG.mkdir(parents=True, exist_ok=True)
     status, errors = {}, []
@@ -142,6 +177,10 @@ def main():
             s = status[a["id"]]
             print(f"{a['name']}: {s['status']} {s.get('open_km','')}/{s.get('total_km','')} km, "
                   f"Schnee {s.get('snow_low','–')}/{s.get('snow_top','–')} cm")
+    try:
+        probe_gantrisch()
+    except Exception as e:
+        print("Erkundung Gantrisch fehlgeschlagen:", e)
     OUT.write_text(json.dumps({"updated": datetime.now(TZ).isoformat(timespec="minutes"),
                                "areas": status, "errors": errors}, ensure_ascii=False, indent=1), encoding="utf-8")
     for e in errors: print("FEHLER:", e)
