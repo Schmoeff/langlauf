@@ -19,34 +19,68 @@ OUT = ROOT / "data/status.json"
 DEBUG = ROOT / "data/debug"
 UA = "Langlauf-Bern-Privatapp/1.0 (1x taeglich, private Nutzung; github.com/Schmoeff)"
 MSW = "https://snow.myswitzerland.com/snow_reports/{}/"
-LZG_URL = ""          # Adresse der LZG-Loipentabelle, sobald bekannt
+LZG_URL = "https://biketom64.github.io/lzg-loipen-gpx/status.json"   # Daten der Tabelle auf lzg.ch
 STALE_DAYS = 3        # ältere Meldungen gelten als "keine aktuelle Meldung"
 TZ = ZoneInfo("Europe/Zurich")
 
 _robots = {}
+UA_TOKEN = "langlauf-bern-privatapp"
+
+def parse_robots(body):
+    """Gruppen aus robots.txt: {agent: [(allow, pfad), ...]}"""
+    groups, agents, rules, last_was_agent = {}, [], [], False
+    for raw in body.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if ":" not in line: continue
+        k, v = [x.strip() for x in line.split(":", 1)]; k = k.lower()
+        if k == "user-agent":
+            if not last_was_agent and agents:
+                for a in agents: groups.setdefault(a, []).extend(rules)
+                agents, rules = [], []
+            agents.append(v.lower()); last_was_agent = True
+        elif k in ("allow", "disallow"):
+            last_was_agent = False
+            if v: rules.append((k == "allow", v))
+    for a in agents: groups.setdefault(a, []).extend(rules)
+    return groups
+
+def rule_match(pattern, path):
+    rx = "^" + re.escape(pattern).replace(r"\*", ".*")
+    if rx.endswith(r"\$"): rx = rx[:-2] + "$"
+    return re.match(rx, path) is not None
+
+def robots_allows(groups, path):
+    rules = next((r for a, r in groups.items() if a != "*" and a in UA_TOKEN), groups.get("*", []))
+    best = None   # (länge, allow)
+    for allow, pat in rules:
+        if rule_match(pat, path):
+            cand = (len(pat), allow)
+            if best is None or cand[0] > best[0] or (cand[0] == best[0] and allow):
+                best = cand
+    return True if best is None else best[1]
+
 def allowed(url):
-    """robots.txt selbst laden, Ergebnis protokollieren und auswerten."""
-    host = re.match(r"https?://[^/]+", url).group(0)
+    """robots.txt laden, protokollieren und nach Standard auswerten."""
+    m = re.match(r"(https?://[^/]+)(/[^#]*)?", url); host, path = m[1], (m[2] or "/")
     if host not in _robots:
-        rp, info = None, ""
+        groups, info = None, ""
         try:
             req = urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
                 body = r.read().decode("utf-8", "replace")
-            info = f"HTTP 200\n{body}"
-            rp = urllib.robotparser.RobotFileParser(); rp.parse(body.splitlines())
+            info, groups = "HTTP 200\n" + body, parse_robots(body)
         except urllib.error.HTTPError as e:
             info = f"HTTP {e.code}"
-            if 400 <= e.code < 500 and e.code not in (401, 403):   # keine robots.txt = alles erlaubt
-                rp = urllib.robotparser.RobotFileParser(); rp.parse([])
+            if 400 <= e.code < 500 and e.code not in (401, 403):   # keine robots.txt = erlaubt
+                groups = {}
         except Exception as e:
             info = f"Fehler: {e}"
         DEBUG.mkdir(parents=True, exist_ok=True)
         (DEBUG / ("robots-" + re.sub(r"\W+", "_", host) + ".txt")).write_text(info[:5000], encoding="utf-8")
         print(f"  robots.txt {host}: {info.splitlines()[0] if info else '?'}")
-        _robots[host] = rp
-    rp = _robots[host]
-    return bool(rp) and rp.can_fetch(UA, url)
+        _robots[host] = groups
+    g = _robots[host]
+    return g is not None and robots_allows(g, path)
 
 def get(url):
     if not allowed(url):
@@ -84,13 +118,24 @@ def parse_msw(t):
     if re.search(r"does not provide current data", t, re.I): d["no_data"] = True
     return d
 
-def parse_lzg(t):
-    d = {}
-    m = re.search(r"Offenes Loipennetz Total\W*(?:-\s*)*(\d+(?:[.,]\d+)?)\s*km", t, re.I)
-    if m: d["open_km"] = num(m[1])
-    rows = re.findall(r"Sektor [^:]+:", t)
-    d["sectors"] = len(rows)
-    d["sectors_open"] = len(re.findall(r"\b(FAHRBAR|GUT|SEHR GUT|MITTEL)\b", t))  # grob, nur Info
+CLOSED = {"geschlossen", "", "-", "zu"}
+def parse_lzg_json(j):
+    secs, oc, osk, tot = [], 0.0, 0.0, 0.0
+    for x in j.get("sectors", []):
+        km = num(str(x.get("km") or "0")); tot += km
+        kl, sk = (x.get("klassisch") or "").strip().lower(), (x.get("skating") or "").strip().lower()
+        if kl not in CLOSED: oc += km
+        if sk not in CLOSED: osk += km
+        secs.append({"name": x.get("name", ""), "klassisch": kl, "skating": sk, "km": km,
+                     "bemerkung": (x.get("bemerkung") or "").strip(" -")})
+    upd = j.get("updatedAt")
+    d = {"source": "Langlaufzentrum Gantrisch", "urls": ["https://www.lzg.ch/"], "sectors": secs,
+         "open_cl": oc, "total_cl": tot, "open_sk": osk, "total_sk": tot,
+         "open_km": max(oc, osk), "total_km": tot}
+    d["status"] = "offen" if d["open_km"] > 0 else "geschlossen"
+    if upd:
+        t = datetime.fromisoformat(upd.replace("Z", "+00:00")).astimezone(TZ)
+        d["report_date"], d["report_time"] = t.strftime("%d.%m.%Y"), t.strftime("%H:%M")
     return d
 
 def fresh(d):
@@ -122,54 +167,18 @@ def combine(area, reps):
     return res
 
 
-PROBE_URLS = ["https://www.lzg.ch/", "https://www.loipen.net/embed/gantrisch"]
-
-def probe_gantrisch():
-    """Erkundung: Woher lädt lzg.ch die Loipentabelle? Speichert Rohdaten nach data/debug/probe."""
-    from urllib.parse import urljoin
-    pdir = DEBUG / "probe"; pdir.mkdir(parents=True, exist_ok=True)
-    found = []
-    for i, url in enumerate(PROBE_URLS):
-        try:
-            page = get(url)
-        except Exception as e:
-            found.append(f"{url}: {e}"); continue
-        (pdir / f"page{i}.html").write_text(page, encoding="utf-8")
-        found.append(f"== {url} ({len(page)} Zeichen)")
-        srcs = re.findall(r'<(?:script|iframe)[^>]+src=["\']([^"\']+)', page, re.I)
-        found += ["  src: " + urljoin(url, x) for x in srcs]
-        found += ["  url im Text: " + x for x in sorted(set(re.findall(r'https?://[^"\'\s<>()]+', page)))
-                  if re.search(r"json|api|loip|sheet|csv|data|embed", x, re.I)]
-        for j, src in enumerate(srcs):
-            full = urljoin(url, src)
-            if not re.search(r"lzg|loipen|gantrisch", full, re.I) and not src.startswith("/"):
-                continue
-            try:
-                js = get(full)
-            except Exception as e:
-                found.append(f"  {full}: {e}"); continue
-            (pdir / f"page{i}-script{j}.txt").write_text(js[:300000], encoding="utf-8")
-            found += ["    in Script: " + x for x in sorted(set(re.findall(r'https?://[^"\'\s<>()`]+', js)))
-                      if re.search(r"json|api|loip|sheet|csv|data", x, re.I)][:40]
-            time.sleep(1)
-        time.sleep(2)
-    (pdir / "fundstellen.txt").write_text("\n".join(found), encoding="utf-8")
-    print("\n".join(found))
 
 def main():
+    import shutil
+    shutil.rmtree(DEBUG / "probe", ignore_errors=True)   # Erkundungsdaten nicht mehr behalten
     DEBUG.mkdir(parents=True, exist_ok=True)
     status, errors = {}, []
     for a in AREAS:
         if a.get("lzg") and LZG_URL:
             try:
-                t = to_text(get(LZG_URL)); (DEBUG / "lzg.txt").write_text(t[:20000], encoding="utf-8")
-                d = parse_lzg(t)
-                if "open_km" in d:
-                    status[a["id"]] = {"source": "Langlaufzentrum Gantrisch", "urls": [LZG_URL],
-                                       "open_km": d["open_km"], "total_km": a["cl"],
-                                       "status": "offen" if d["open_km"] > 0 else "geschlossen"}
-                    print(f"{a['name']}: {d['open_km']} km offen (LZG)"); continue
-                errors.append(f"{a['name']}: LZG-Tabelle ohne 'Offenes Loipennetz Total'")
+                status[a["id"]] = parse_lzg_json(json.loads(get(LZG_URL)))
+                s_ = status[a["id"]]
+                print(f"{a['name']}: {s_['open_km']}/{s_['total_km']} km offen (LZG)"); continue
             except Exception as e:
                 errors.append(f"{a['name']}: LZG {e}")
         if not a["msw"]:
@@ -188,10 +197,6 @@ def main():
             s = status[a["id"]]
             print(f"{a['name']}: {s['status']} {s.get('open_km','')}/{s.get('total_km','')} km, "
                   f"Schnee {s.get('snow_low','–')}/{s.get('snow_top','–')} cm")
-    try:
-        probe_gantrisch()
-    except Exception as e:
-        print("Erkundung Gantrisch fehlgeschlagen:", e)
     OUT.write_text(json.dumps({"updated": datetime.now(TZ).isoformat(timespec="minutes"),
                                "areas": status, "errors": errors}, ensure_ascii=False, indent=1), encoding="utf-8")
     for e in errors: print("FEHLER:", e)
