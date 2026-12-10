@@ -513,5 +513,409 @@
   "night": 0,
   "hoehe": "1000–1250",
   "msw": []
+ },
+ {
+  "id": "goms",
+  "name": "Goms (Obergoms)",
+  "region": "Oberwallis",
+  "lat": 46.493,
+  "lon": 8.27,
+  "ele": 1350,
+  "cl": 103.2,
+  "sk": 103.2,
+  "night": 4.5,
+  "hoehe": "1250–1560",
+  "msw": [
+   "goms-272"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "aletsch",
+  "name": "Aletsch Arena (Riederalp/Bettmeralp)",
+  "region": "Oberwallis",
+  "lat": 46.383,
+  "lon": 8.03,
+  "ele": 1950,
+  "cl": 7,
+  "sk": 7.1,
+  "night": 0,
+  "hoehe": "1900–2000",
+  "msw": [
+   "aletsch-arena-183"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "belalp",
+  "name": "Blatten – Belalp",
+  "region": "Oberwallis",
+  "lat": 46.375,
+  "lon": 7.985,
+  "ele": 2000,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "2000",
+  "msw": [
+   "blatten-belalp-81"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "loetschental",
+  "name": "Lötschental",
+  "region": "Oberwallis",
+  "lat": 46.42,
+  "lon": 7.805,
+  "ele": 1450,
+  "cl": 24,
+  "sk": 24,
+  "night": 6,
+  "hoehe": "1200–1780",
+  "msw": [
+   "lauchernalp-loetschental-178"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "simplon",
+  "name": "Simplon",
+  "region": "Oberwallis",
+  "lat": 46.25,
+  "lon": 8.03,
+  "ele": 1990,
+  "cl": 5,
+  "sk": 5,
+  "night": 0,
+  "hoehe": "1980–2005",
+  "msw": [
+   "simplon-367"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "saasfee",
+  "name": "Saas-Fee",
+  "region": "Oberwallis",
+  "lat": 46.108,
+  "lon": 7.928,
+  "ele": 1800,
+  "cl": 24,
+  "sk": 24,
+  "night": 0,
+  "hoehe": "1800",
+  "msw": [
+   "saas-fee-176"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "saasgrund",
+  "name": "Saas-Grund",
+  "region": "Oberwallis",
+  "lat": 46.123,
+  "lon": 7.938,
+  "ele": 1560,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "1560",
+  "msw": [
+   "saas-grund-175"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "saasalmagell",
+  "name": "Saas-Almagell",
+  "region": "Oberwallis",
+  "lat": 46.093,
+  "lon": 7.957,
+  "ele": 1670,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "1670–1870",
+  "msw": [
+   "saas-almagell-270"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "moosalp",
+  "name": "Moosalp – Bürchen/Törbel",
+  "region": "Oberwallis",
+  "lat": 46.27,
+  "lon": 7.81,
+  "ele": 2000,
+  "cl": 12,
+  "sk": 12,
+  "night": 0,
+  "hoehe": "1500–2000",
+  "msw": [
+   "moosalpregion-buerchen-toerbel-88"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "taesch",
+  "name": "Täsch – Randa (Matterhorn-Loipe)",
+  "region": "Oberwallis",
+  "lat": 46.075,
+  "lon": 7.778,
+  "ele": 1420,
+  "cl": 12,
+  "sk": 12,
+  "night": 0,
+  "hoehe": "1400",
+  "msw": [],
+  "nebel": false
+ },
+ {
+  "id": "leukerbad",
+  "name": "Leukerbad",
+  "region": "Oberwallis",
+  "lat": 46.38,
+  "lon": 7.628,
+  "ele": 1400,
+  "cl": 6,
+  "sk": 6,
+  "night": 0,
+  "hoehe": "1400",
+  "msw": [],
+  "nebel": false
+ },
+ {
+  "id": "gemmi",
+  "name": "Leukerbad – Gemmi",
+  "region": "Oberwallis",
+  "lat": 46.4,
+  "lon": 7.615,
+  "ele": 2300,
+  "cl": 15,
+  "sk": 15,
+  "night": 0,
+  "hoehe": "2200–2350",
+  "msw": [],
+  "nebel": false
+ },
+ {
+  "id": "cransmontana",
+  "name": "Crans-Montana",
+  "region": "Unterwallis",
+  "lat": 46.312,
+  "lon": 7.478,
+  "ele": 1500,
+  "cl": 18.4,
+  "sk": 18.4,
+  "night": 0,
+  "hoehe": "1500",
+  "msw": [
+   "crans-montana-142"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "anzere",
+  "name": "Anzère",
+  "region": "Unterwallis",
+  "lat": 46.297,
+  "lon": 7.398,
+  "ele": 1500,
+  "cl": 3,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "1500",
+  "msw": [
+   "anzere-145"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "anniviers",
+  "name": "Grimentz – Zinal (Anniviers)",
+  "region": "Unterwallis",
+  "lat": 46.15,
+  "lon": 7.6,
+  "ele": 1600,
+  "cl": 13,
+  "sk": 13,
+  "night": 0,
+  "hoehe": "1550–1700",
+  "msw": [
+   "grimentz-zinal-anniviers-140"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "nax",
+  "name": "Nax – Mont-Noble",
+  "region": "Unterwallis",
+  "lat": 46.228,
+  "lon": 7.44,
+  "ele": 1500,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "1300–1700",
+  "msw": [
+   "nax-mont-noble-8"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "evolene",
+  "name": "Evolène – Les Haudères / Arolla",
+  "region": "Unterwallis",
+  "lat": 46.113,
+  "lon": 7.495,
+  "ele": 1450,
+  "cl": 60,
+  "sk": 60,
+  "night": 2,
+  "hoehe": "1370–2000",
+  "msw": [],
+  "nebel": false
+ },
+ {
+  "id": "thyon",
+  "name": "Thyon – 4 Vallées",
+  "region": "Unterwallis",
+  "lat": 46.18,
+  "lon": 7.375,
+  "ele": 2000,
+  "cl": 20.6,
+  "sk": 20.6,
+  "night": 0,
+  "hoehe": "2000",
+  "msw": [
+   "thyon-4-vallees-143"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "nendaz",
+  "name": "Nendaz – 4 Vallées",
+  "region": "Unterwallis",
+  "lat": 46.18,
+  "lon": 7.3,
+  "ele": 1700,
+  "cl": 7.7,
+  "sk": 7.7,
+  "night": 0,
+  "hoehe": "1700",
+  "msw": [
+   "nendaz-4-vallees-139"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "verbier",
+  "name": "Verbier",
+  "region": "Unterwallis",
+  "lat": 46.098,
+  "lon": 7.228,
+  "ele": 1500,
+  "cl": 5,
+  "sk": 5,
+  "night": 0,
+  "hoehe": "1500",
+  "msw": [
+   "verbier-132"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "ovronnaz",
+  "name": "Ovronnaz",
+  "region": "Unterwallis",
+  "lat": 46.198,
+  "lon": 7.17,
+  "ele": 1400,
+  "cl": 4,
+  "sk": 7.5,
+  "night": 0,
+  "hoehe": "1360–1500",
+  "msw": [
+   "ovronnaz-138"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "champex",
+  "name": "Champex-Lac",
+  "region": "Unterwallis",
+  "lat": 46.03,
+  "lon": 7.115,
+  "ele": 1470,
+  "cl": 12,
+  "sk": 12,
+  "night": 0,
+  "hoehe": "1340–1500",
+  "msw": [
+   "champex-lac-168"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "vicheres",
+  "name": "Vichères – Bavon (Liddes)",
+  "region": "Unterwallis",
+  "lat": 45.99,
+  "lon": 7.205,
+  "ele": 1450,
+  "cl": 8.6,
+  "sk": 8.6,
+  "night": 0,
+  "hoehe": "1400–1500",
+  "msw": [
+   "vicheres-bavon-257"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "lafouly",
+  "name": "La Fouly – Val Ferret",
+  "region": "Unterwallis",
+  "lat": 45.935,
+  "lon": 7.095,
+  "ele": 1600,
+  "cl": 10.3,
+  "sk": 10.3,
+  "night": 0,
+  "hoehe": "1540–1670",
+  "msw": [
+   "la-fouly-141"
+  ],
+  "nebel": false
+ },
+ {
+  "id": "morgins",
+  "name": "Morgins",
+  "region": "Unterwallis",
+  "lat": 46.238,
+  "lon": 6.858,
+  "ele": 1400,
+  "cl": 20,
+  "sk": 16,
+  "night": 0,
+  "hoehe": "1400–1700",
+  "msw": [],
+  "nebel": false
+ },
+ {
+  "id": "champery",
+  "name": "Champéry",
+  "region": "Unterwallis",
+  "lat": 46.176,
+  "lon": 6.87,
+  "ele": 1100,
+  "cl": 5,
+  "sk": 5,
+  "night": 3,
+  "hoehe": "1050–1200",
+  "msw": [],
+  "nebel": false
  }
 ]
