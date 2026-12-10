@@ -1,0 +1,516 @@
+[
+ {
+  "id": "gantrisch",
+  "name": "Gantrisch (Gurnigel)",
+  "region": "Gantrisch & Mittelland",
+  "lat": 46.727,
+  "lon": 7.452,
+  "ele": 1500,
+  "cl": 45,
+  "sk": 45,
+  "night": 2,
+  "hoehe": "1450–1650",
+  "msw": [],
+  "lzg": true
+ },
+ {
+  "id": "linden",
+  "name": "Linden",
+  "region": "Gantrisch & Mittelland",
+  "lat": 46.846,
+  "lon": 7.68,
+  "ele": 920,
+  "cl": 9.5,
+  "sk": 9.5,
+  "night": 0,
+  "hoehe": "920",
+  "msw": []
+ },
+ {
+  "id": "heimenschwand",
+  "name": "Heimenschwand",
+  "region": "Gantrisch & Mittelland",
+  "lat": 46.826,
+  "lon": 7.695,
+  "ele": 980,
+  "cl": 25,
+  "sk": 12,
+  "night": 2.5,
+  "hoehe": "930–1030",
+  "msw": [
+   "heimenschwand-223"
+  ]
+ },
+ {
+  "id": "arnisaege",
+  "name": "Arnisäge / Grosshöchstetten",
+  "region": "Gantrisch & Mittelland",
+  "lat": 46.893,
+  "lon": 7.676,
+  "ele": 800,
+  "cl": 7,
+  "sk": 7,
+  "night": 2,
+  "hoehe": "800",
+  "msw": []
+ },
+ {
+  "id": "langnau",
+  "name": "Langnau / Trub",
+  "region": "Emmental & Oberaargau",
+  "lat": 46.937,
+  "lon": 7.812,
+  "ele": 750,
+  "cl": 20,
+  "sk": 20,
+  "night": 5,
+  "hoehe": "700–1100",
+  "msw": []
+ },
+ {
+  "id": "kurzenei",
+  "name": "Wasen i.E. / Kurzenei",
+  "region": "Emmental & Oberaargau",
+  "lat": 47.035,
+  "lon": 7.818,
+  "ele": 900,
+  "cl": 5,
+  "sk": 4,
+  "night": 0,
+  "hoehe": "840–940",
+  "msw": []
+ },
+ {
+  "id": "oschwand",
+  "name": "Herzogenbuchsee / Oschwand",
+  "region": "Emmental & Oberaargau",
+  "lat": 47.16,
+  "lon": 7.72,
+  "ele": 620,
+  "cl": 5,
+  "sk": 5,
+  "night": 0,
+  "hoehe": "500–660",
+  "msw": []
+ },
+ {
+  "id": "bumbach",
+  "name": "Bumbach / Schangnau",
+  "region": "Emmental & Oberaargau",
+  "lat": 46.812,
+  "lon": 7.892,
+  "ele": 880,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "850–920",
+  "msw": [
+   "bumbach-schangnau-234"
+  ]
+ },
+ {
+  "id": "eriz",
+  "name": "Eriz",
+  "region": "Thunersee & Interlaken",
+  "lat": 46.783,
+  "lon": 7.825,
+  "ele": 1010,
+  "cl": 10,
+  "sk": 12,
+  "night": 0,
+  "hoehe": "980–1040",
+  "msw": [
+   "eriz-80"
+  ]
+ },
+ {
+  "id": "sigriswil",
+  "name": "Schwanden / Sigriswil / Justistal",
+  "region": "Thunersee & Interlaken",
+  "lat": 46.718,
+  "lon": 7.752,
+  "ele": 1300,
+  "cl": 25,
+  "sk": 25,
+  "night": 1.5,
+  "hoehe": "1200–1400",
+  "msw": [
+   "schwanden-sigriswil-92",
+   "sigriswil-justistal-244"
+  ]
+ },
+ {
+  "id": "beatenberg",
+  "name": "Beatenberg",
+  "region": "Thunersee & Interlaken",
+  "lat": 46.7,
+  "lon": 7.79,
+  "ele": 1300,
+  "cl": 18,
+  "sk": 18,
+  "night": 0,
+  "hoehe": "1300",
+  "msw": []
+ },
+ {
+  "id": "habkern",
+  "name": "Habkern – Lombachalp",
+  "region": "Thunersee & Interlaken",
+  "lat": 46.762,
+  "lon": 7.915,
+  "ele": 1600,
+  "cl": 12,
+  "sk": 12,
+  "night": 0,
+  "hoehe": "1600",
+  "msw": [
+   "habkern-97"
+  ]
+ },
+ {
+  "id": "aeschi",
+  "name": "Aeschi / Suldtal",
+  "region": "Thunersee & Interlaken",
+  "lat": 46.637,
+  "lon": 7.735,
+  "ele": 1050,
+  "cl": 35,
+  "sk": 32,
+  "night": 4,
+  "hoehe": "860–1260",
+  "msw": [
+   "aeschi-aeschiried-101"
+  ]
+ },
+ {
+  "id": "axalp",
+  "name": "Brienz – Axalp",
+  "region": "Thunersee & Interlaken",
+  "lat": 46.716,
+  "lon": 8.043,
+  "ele": 1530,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "1500",
+  "msw": [
+   "brienz-axalp-100"
+  ]
+ },
+ {
+  "id": "grindelwald",
+  "name": "Grindelwald",
+  "region": "Jungfrau & Haslital",
+  "lat": 46.622,
+  "lon": 8.03,
+  "ele": 950,
+  "cl": 9,
+  "sk": 10.5,
+  "night": 0,
+  "hoehe": "950",
+  "msw": [
+   "grindelwald-jungfrau-region-228"
+  ]
+ },
+ {
+  "id": "lauterbrunnen",
+  "name": "Lauterbrunnen",
+  "region": "Jungfrau & Haslital",
+  "lat": 46.575,
+  "lon": 7.91,
+  "ele": 800,
+  "cl": 12,
+  "sk": 12,
+  "night": 0,
+  "hoehe": "800",
+  "msw": [
+   "lauterbrunnen-95"
+  ]
+ },
+ {
+  "id": "gadmen",
+  "name": "Gadmen",
+  "region": "Jungfrau & Haslital",
+  "lat": 46.737,
+  "lon": 8.352,
+  "ele": 1200,
+  "cl": 15,
+  "sk": 15,
+  "night": 7,
+  "hoehe": "1200",
+  "msw": [
+   "gadmen-275"
+  ]
+ },
+ {
+  "id": "hasliberg",
+  "name": "Meiringen – Hasliberg",
+  "region": "Jungfrau & Haslital",
+  "lat": 46.745,
+  "lon": 8.19,
+  "ele": 1100,
+  "cl": 0,
+  "sk": 0,
+  "night": 0,
+  "hoehe": "1000–1600",
+  "msw": [
+   "meiringen-hasliberg-225"
+  ]
+ },
+ {
+  "id": "kiental",
+  "name": "Kiental / Reichenbach",
+  "region": "Kandertal & Frutigland",
+  "lat": 46.592,
+  "lon": 7.722,
+  "ele": 950,
+  "cl": 5,
+  "sk": 5,
+  "night": 0,
+  "hoehe": "900–1000",
+  "msw": [
+   "kiental-ramslauenen-79"
+  ]
+ },
+ {
+  "id": "kandersteg",
+  "name": "Kandersteg",
+  "region": "Kandertal & Frutigland",
+  "lat": 46.495,
+  "lon": 7.675,
+  "ele": 1180,
+  "cl": 55,
+  "sk": 52,
+  "night": 6,
+  "hoehe": "1176",
+  "msw": [
+   "kandersteg-96"
+  ]
+ },
+ {
+  "id": "sunnbuel",
+  "name": "Kandersteg – Sunnbüel",
+  "region": "Kandertal & Frutigland",
+  "lat": 46.457,
+  "lon": 7.637,
+  "ele": 1900,
+  "cl": 8,
+  "sk": 8,
+  "night": 0,
+  "hoehe": "1900",
+  "msw": [
+   "sunnbueel-kandersteg-405"
+  ]
+ },
+ {
+  "id": "elsigen",
+  "name": "Elsigen – Metsch",
+  "region": "Kandertal & Frutigland",
+  "lat": 46.553,
+  "lon": 7.618,
+  "ele": 1500,
+  "cl": 0,
+  "sk": 2,
+  "night": 0,
+  "hoehe": "1500",
+  "msw": [
+   "elsigen-metsch-98"
+  ]
+ },
+ {
+  "id": "adelboden",
+  "name": "Adelboden",
+  "region": "Kandertal & Frutigland",
+  "lat": 46.492,
+  "lon": 7.56,
+  "ele": 1350,
+  "cl": 13,
+  "sk": 13,
+  "night": 2,
+  "hoehe": "1200–1400",
+  "msw": [
+   "adelboden-102"
+  ]
+ },
+ {
+  "id": "engstligenalp",
+  "name": "Adelboden – Engstligenalp",
+  "region": "Kandertal & Frutigland",
+  "lat": 46.448,
+  "lon": 7.565,
+  "ele": 1950,
+  "cl": 8,
+  "sk": 8,
+  "night": 0,
+  "hoehe": "1900–2000",
+  "msw": [
+   "engstligenalp-336"
+  ]
+ },
+ {
+  "id": "diemtigtal",
+  "name": "Diemtigtal – Grimmialp",
+  "region": "Simmental & Saanenland",
+  "lat": 46.59,
+  "lon": 7.48,
+  "ele": 1200,
+  "cl": 22,
+  "sk": 22,
+  "night": 0,
+  "hoehe": "1000–1300",
+  "msw": []
+ },
+ {
+  "id": "oberwil",
+  "name": "Oberwil im Simmental",
+  "region": "Simmental & Saanenland",
+  "lat": 46.655,
+  "lon": 7.432,
+  "ele": 1150,
+  "cl": 4.5,
+  "sk": 4.5,
+  "night": 4.5,
+  "hoehe": "1150",
+  "msw": []
+ },
+ {
+  "id": "jaunpass",
+  "name": "Jaunpass / Boltigen",
+  "region": "Simmental & Saanenland",
+  "lat": 46.596,
+  "lon": 7.335,
+  "ele": 1500,
+  "cl": 16,
+  "sk": 16,
+  "night": 2,
+  "hoehe": "1500",
+  "msw": [
+   "jaunpass-boltigen-226"
+  ]
+ },
+ {
+  "id": "zweisimmen",
+  "name": "Zweisimmen / Sparenmoos",
+  "region": "Simmental & Saanenland",
+  "lat": 46.535,
+  "lon": 7.395,
+  "ele": 1640,
+  "cl": 37,
+  "sk": 37,
+  "night": 0,
+  "hoehe": "1639",
+  "msw": [
+   "zweisimmen-sparenmoos-384"
+  ]
+ },
+ {
+  "id": "ststephan",
+  "name": "St. Stephan",
+  "region": "Simmental & Saanenland",
+  "lat": 46.508,
+  "lon": 7.393,
+  "ele": 1000,
+  "cl": 13,
+  "sk": 1,
+  "night": 0,
+  "hoehe": "1000",
+  "msw": []
+ },
+ {
+  "id": "lenk",
+  "name": "Lenk im Simmental",
+  "region": "Simmental & Saanenland",
+  "lat": 46.455,
+  "lon": 7.442,
+  "ele": 1100,
+  "cl": 36,
+  "sk": 36,
+  "night": 0,
+  "hoehe": "1000–1800",
+  "msw": [
+   "lenk-im-simmental-94"
+  ]
+ },
+ {
+  "id": "gstaad",
+  "name": "Gstaad – Saanenland",
+  "region": "Simmental & Saanenland",
+  "lat": 46.475,
+  "lon": 7.285,
+  "ele": 1100,
+  "cl": 41,
+  "sk": 41,
+  "night": 2,
+  "hoehe": "1000–1400",
+  "msw": [
+   "ferienregion-gstaad-227"
+  ]
+ },
+ {
+  "id": "magglingen",
+  "name": "Magglingen",
+  "region": "Berner Jura & Seeland",
+  "lat": 47.13,
+  "lon": 7.222,
+  "ele": 1000,
+  "cl": 15,
+  "sk": 15,
+  "night": 2,
+  "hoehe": "940–1070",
+  "msw": []
+ },
+ {
+  "id": "presdorvin",
+  "name": "Les Prés-d'Orvin / Chasseral",
+  "region": "Berner Jura & Seeland",
+  "lat": 47.158,
+  "lon": 7.2,
+  "ele": 1150,
+  "cl": 50,
+  "sk": 50,
+  "night": 2,
+  "hoehe": "1020–1540",
+  "msw": [
+   "presdorvinchasseral-206"
+  ]
+ },
+ {
+  "id": "nods",
+  "name": "Nods / Chasseral",
+  "region": "Berner Jura & Seeland",
+  "lat": 47.115,
+  "lon": 7.08,
+  "ele": 1050,
+  "cl": 11,
+  "sk": 11,
+  "night": 0,
+  "hoehe": "970–1200",
+  "msw": []
+ },
+ {
+  "id": "bugnenets",
+  "name": "Bugnenets / Savagnières",
+  "region": "Berner Jura & Seeland",
+  "lat": 47.112,
+  "lon": 7.005,
+  "ele": 1150,
+  "cl": 24,
+  "sk": 24,
+  "night": 0,
+  "hoehe": "1030–1250",
+  "msw": []
+ },
+ {
+  "id": "montsoleil",
+  "name": "Mont-Soleil / Mont-Crosin",
+  "region": "Berner Jura & Seeland",
+  "lat": 47.17,
+  "lon": 7.02,
+  "ele": 1150,
+  "cl": 30,
+  "sk": 30,
+  "night": 0,
+  "hoehe": "1000–1250",
+  "msw": []
+ }
+]
