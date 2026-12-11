@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Langlauf Bern & Wallis</title>
+<title>Langlauf Bern, Wallis & Nordwestschweiz</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
@@ -36,14 +36,14 @@ header p{margin:2px 0 0;color:var(--mute);font-size:14px}
 </style>
 <header>
   <div>
-    <h1>Langlauf Bern &amp; Wallis</h1>
+    <h1>Langlauf Bern, Wallis &amp; Nordwestschweiz</h1>
     <p id="sub">Loipenstatus automatisch jeden Morgen · Wetter live von Open-Meteo</p>
   </div>
   <div class="upd"><span id="updInfo">Lade Daten …</span><button class="btn" id="reload">Jetzt aktualisieren</button></div>
 </header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;height:calc(100vh - 92px);min-height:560px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;height:calc(100vh - 92px);min-height:560px}
 #map{height:100%;background:#dfe7ef}
 #side{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg);overflow:hidden}
 .tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -52,17 +52,23 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;hei
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 #list{overflow-y:auto;flex:1}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto 58px 62px;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
-.it:hover,.it.sel{background:var(--card)}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) 76px 58px 46px 50px 60px 62px;gap:2px 8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
+.it:hover,.it.sel{background:var(--card)}.it:focus-visible{outline:3px solid var(--snow);outline-offset:-3px}
 .it.sel{box-shadow:inset 4px 0 0 var(--acc)}
 .it h3{font-size:18px}
 .it .sub{grid-column:2/-1;font-size:13px;color:var(--mute)}
-.it .snow{grid-column:5;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.it .snow{grid-column:8;grid-row:1;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
 .it .snow b{display:block;font-size:18px;color:var(--snow)}
 .wxi{display:flex;gap:2px}.wxi svg{width:24px;height:24px}
 .fogc{font-size:12px;line-height:1.15;text-align:center;color:var(--mute)}.fogc.up{color:#b07800;font-weight:600}.fogc.in{color:#5b6b7f}
-.lh{display:grid;grid-template-columns:auto minmax(0,1fr) auto 58px 62px;gap:2px 10px;padding:6px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
-.lh span:nth-child(3){width:76px;text-align:center}.lh span:nth-child(4),.lh span:nth-child(5){text-align:center}
+.lh{display:grid;grid-template-columns:auto minmax(0,1fr) 76px 58px 46px 50px 60px 62px;gap:2px 8px;padding:6px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.lh span:nth-child(n+3){text-align:center;line-height:1.15}
+.ex{display:contents}.ex>span{font-size:12px;text-align:center;color:var(--mute);line-height:1.15}
+.ex .nt.y{color:#6b4fd7;font-weight:600}.ex a{color:var(--snow);font-weight:600;text-decoration:underline;display:inline-block;padding:10px 2px;margin:-10px 0}
+.ex .dr b{display:block;font-size:14px;color:var(--ink)}
+@media(max-width:600px){.lh{display:none}.it{grid-template-columns:auto minmax(0,1fr) 76px 62px}
+ .ex{display:flex;flex-wrap:wrap;gap:4px 14px;grid-column:2/-1;grid-row:3}.ex>span{text-align:left}.ex>span::before{content:attr(data-l) ": ";color:var(--mute);font-weight:400}
+ .ex .dr b{display:inline;font-size:12px}.it .snow{grid-column:4}}
 #fogbar{padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#fff7e0,transparent)}
 @media (prefers-color-scheme:dark){#fogbar{background:linear-gradient(90deg,#3a3420,transparent)}}
 .fc .ic svg{width:30px;height:30px}
@@ -75,7 +81,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;hei
       <input id="q" type="search" placeholder="Gebiet suchen …" aria-label="Gebiet suchen">
       <select id="sort" aria-label="Sortierung">
         <option value="open">Meiste offene Loipen-km</option>
-        <option value="dist">Nächste zuerst (ab Belp)</option>
+        <option value="dist">Kürzeste Anfahrt (Auto)</option>
         <option value="snow">Meiste Schnee zuerst</option>
         <option value="last">Zuletzt geschneit</option>
         <option value="km">Meiste Loipen-km total</option>
@@ -90,14 +96,14 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;hei
       <span><i class="dot" style="background:var(--unk)"></i>keine Meldung</span>
     </div>
     <div id="fogbar">Hochnebel-Prognose wird berechnet …</div>
-    <div class="lh"><span style="width:14px"></span><span>Gebiet</span><span>Heute · Mo · Di</span><span>Hochnebel</span><span>Schnee</span></div>
+    <div class="lh"><span style="width:14px"></span><span>Gebiet</span><span>Heute · Mo · Di</span><span>Hoch&shy;nebel</span><span>Nacht&shy;loipe</span><span>Webcam</span><span>Anfahrt</span><span>Schnee</span></div>
     <div id="list"></div>
   </aside>
 </main>
 
 <style>
 #det{position:fixed;inset:auto 0 0 auto;width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:18px 18px 22px;z-index:1000;transform:translateY(105%);transition:transform .25s}
-#det.open{transform:none}
+#det{visibility:hidden}#det.open{transform:none;visibility:visible}
 @media(min-width:861px){#det{left:12px;right:auto;bottom:12px;width:min(560px,calc(55vw - 24px));max-height:calc(100vh - 140px);border-radius:14px}}
 .dh{display:flex;justify-content:space-between;gap:10px;align-items:start}
 .dh h2{font-size:30px}
@@ -154,7 +160,7 @@ const CAT={sun:["i-sun","sehr sonnig"],partly:["i-partly","sonnig mit etwas Bew�
 function cat(c){if(c==null)return null;if(c<=1)return"sun";if(c===2)return"partly";if(c<=48)return"cloud";if((c>=71&&c<=77)||c===85||c===86)return"snow";return"rain"}
 function icon(c,day){const k=cat(c);if(!k)return'<svg></svg>';return `<svg role="img" aria-label="${day?day+": ":""}${CAT[k][1]}"><title>${day?day+": ":""}${CAT[k][1]}</title><use href="#${CAT[k][0]}"/></svg>`}
 const LS_WX="llbern-wx-v2";
-let AREAS=[], STATUS={areas:{}}, wx=null, selId=null, markers={};
+let ROUTES={areas:{}}, AREAS=[], STATUS={areas:{}}, wx=null, selId=null, markers={};
 
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -171,6 +177,10 @@ function setInfo(t){document.getElementById("updInfo").textContent=t}
 function stOf(a){return STATUS.areas[a.id]||null}
 function stKey(a){const s=stOf(a);return s&&ST[s.status]?s.status:""}
 function totalKm(a){const s=stOf(a);return s?.total_km||Math.max(a.cl,a.sk)}
+function drive(a){return ROUTES.areas?.[a.id]||null}
+function fmtMin(m){return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")}
+function camUrl(a){return a.webcam||stOf(a)?.webcams?.[0]||null}
+function nightKm(a){return stOf(a)?.night_km||a.night||0}
 function openText(a){
   const s=stOf(a), k=stKey(a);
   if(k==="offen") return `${s.open_km} von ${totalKm(a)} km offen`;
@@ -318,17 +328,22 @@ function render(){
   if(!AREAS.length) return;
   const q=document.getElementById("q").value.trim().toLowerCase(), reg=regSel.value, sort=document.getElementById("sort").value;
   let rows=AREAS.map((a,i)=>({a,i,sn:snowOf(a,i),ls:lastSnow(a,i)})).filter(r=>(!reg||r.a.region===reg)&&(!q||r.a.name.toLowerCase().includes(q)));
-  const by={open:r=>-openSort(r.a),dist:r=>r.a.dist,snow:r=>-(r.sn?.cm??-1),last:r=>r.ls?.date?-r.ls.date:9e15,km:r=>-totalKm(r.a),name:r=>r.a.name};
+  const by={open:r=>-openSort(r.a),dist:r=>drive(r.a)?.min??r.a.dist*1.3,snow:r=>-(r.sn?.cm??-1),last:r=>r.ls?.date?-r.ls.date:9e15,km:r=>-totalKm(r.a),name:r=>r.a.name};
   rows.sort((x,y)=>{const f=by[sort],a=f(x),b=f(y);return typeof a==="string"?a.localeCompare(b,"de"):a-b});
   document.getElementById("list").innerHTML = rows.length ? rows.map(({a,i,sn,ls})=>`
-    <button class="it${a.id===selId?" sel":""}" data-id="${esc(a.id)}">
+    <div class="it${a.id===selId?" sel":""}" role="button" tabindex="0" data-id="${esc(a.id)}">
       <i class="dot" style="background:${ST[stKey(a)][1]};width:14px;height:14px"></i>
       <h3>${esc(a.name)}</h3>
       <span class="wxi">${wxIcons(i)}</span>
-      <span class="fogc ${fogFor(a,0).cls}" title="${esc(fogFor(a,0).title)}">${esc(fogFor(a,0).txt)}</span>
+      <span class="ex">
+        <span class="fogc ${fogFor(a,0).cls}" data-l="Hochnebel" title="${esc(fogFor(a,0).title)}">${esc(fogFor(a,0).txt)}</span>
+        <span class="nt${nightKm(a)?" y":""}" data-l="Nachtloipe" title="${nightKm(a)?esc(nightKm(a))+" km beleuchtet":"keine Nachtloipe bekannt"}">${nightKm(a)?"ja":"–"}</span>
+        <span class="cm" data-l="Webcam">${camUrl(a)?`<a href="${esc(camUrl(a))}" target="_blank" rel="noopener">Link</a>`:"–"}</span>
+        <span class="dr" data-l="Anfahrt" title="${a.bahn?esc("+ "+a.bahn):"Auto, ohne Verkehr"}">${drive(a)?`<b>${fmtMin(drive(a).min)}${a.bahn?"*":""}</b> ${drive(a).km} km`:"–"}</span>
+      </span>
       <span class="snow"><b>${sn?sn.cm+" cm":"–"}</b>${sn?.src==="Modell"?"Modell":"offiziell"}</span>
-      <span class="sub">${Math.round(a.dist)} km ab Belp · ${esc(openText(a))} · Schnee ${ls?esc(ls.txt):"–"}</span>
-    </button>`).join("") : `<p style="padding:16px;color:var(--mute)">Kein Gebiet gefunden.</p>`;
+      <span class="sub">${esc(a.region)} · ${esc(openText(a))} · Schnee ${ls?esc(ls.txt):"–"}${a.bahn?" · * "+esc(a.bahn):""}</span>
+    </div>`).join("") : `<p style="padding:16px;color:var(--mute)">Kein Gebiet gefunden.</p>`;
   AREAS.forEach((a,i)=>{
     const sn=snowOf(a,i), opt={radius:a.id===selId?11:8,color:snowRing(sn?.cm),weight:3,fillColor:ST[stKey(a)][2],fillOpacity:1};
     if(!markers[a.id]) markers[a.id]=L.circleMarker([a.lat,a.lon],opt).addTo(map).on("click",()=>select(a.id));
@@ -356,13 +371,14 @@ function showDetail(id){
   }
   const enc=encodeURIComponent, srcUrl=s?.urls?.[0];
   const rep = srcUrl || a.rep || "https://www.google.com/search?q="+enc("Loipenbericht "+a.name);
-  const cam = "https://www.google.com/search?q="+enc("Webcam Langlauf "+a.name);
+  const cam = camUrl(a) || "https://www.google.com/search?q="+enc("Webcam Langlauf "+a.name);
+  const dv=drive(a), route="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+a.lat+","+a.lon;
   const stTxt = k==="offen"?`${s.open_km} / ${totalKm(a)} km offen`:k==="saisonstart"?`Saisonstart ${esc(s.season_start)}`:ST[k][0];
   const tech = s && s.total_cl!=null ? `Klassisch ${s.open_cl}/${s.total_cl} km · Skating ${s.open_sk}/${s.total_sk} km` : `Loipen klassisch ${a.cl} km · Skating ${a.sk} km (Stammdaten)`;
   const srcTxt = s ? `Quelle: ${esc(s.source)}${s.report_date?`, Meldung vom ${esc(s.report_date)}${s.report_time?" "+esc(s.report_time):""}`:""}${s.cond?` · Zustand: ${esc(COND[s.cond]||s.cond)}`:""}`
                    : "Für dieses Gebiet gibt es noch keine automatische Quelle.";
   det.innerHTML=`
-   <div class="dh"><div><h2>${esc(a.name)}</h2><p>${esc(a.region)} · ${esc(a.hoehe)} m ü. M. · ${Math.round(a.dist)} km Luftlinie ab Belp</p></div>
+   <div class="dh"><div><h2>${esc(a.name)}</h2><p>${esc(a.region)} · ${esc(a.hoehe)} m ü. M. · ${dv?`Anfahrt Auto ${fmtMin(dv.min)}, ${dv.km} km (ohne Verkehr)`:`${Math.round(a.dist)} km Luftlinie ab Belp`}${a.bahn?" · + "+esc(a.bahn):""}${nightKm(a)?` · Nachtloipe ${esc(nightKm(a))} km`:""}</p></div>
    <button class="x" id="close" aria-label="Schliessen">×</button></div>
    <div class="kpi">
      <div><small>Status</small><b style="color:${ST[k][1]}">${stTxt}</b></div>
@@ -370,7 +386,7 @@ function showDetail(id){
      <div><small>Schneehöhe ${sn?.src==="Modell"?"(Modell)":"(offiziell)"}</small><b>${sn?sn.cm+" cm":"–"}</b></div>
      <div><small>Letzter Schneefall</small><b>${ls?esc(ls.txt):"–"}</b></div>
    </div>
-   <p class="note" style="margin-top:0">${tech}${a.night?` · Nachtloipe ${a.night} km`:""}<br>${srcTxt}
+   <p class="note" style="margin-top:0">${tech}<br>${srcTxt}
    ${s&&(s.snow_low!=null||s.snow_top!=null)?`<br>Offizielle Schneehöhe: ${[s.snow_low!=null?`${s.snow_low} cm auf ${s.snow_low_alt} m`:"",s.snow_top!=null?`${s.snow_top} cm auf ${s.snow_top_alt} m`:""].filter(Boolean).join(" · ")}${o?"":" (zu weit von der Loipenhöhe entfernt, daher Modell)"}`:""}
    ${a.nebel!==false&&wx?.fog?`<br>Hochnebel: ${wx.fog.slice(0,3).map((f,j)=>`${j===0?"heute":j===1?"morgen":TAGE[parseDay(f.d).getDay()]} ${esc(fogFor(a,j).title)}`).join(" · ")}`:""}
    ${m?`<br>Modell: ${m.sd??"–"} cm Schnee auf ${a.ele} m · Neuschnee letzte 7 Tage ${m.sum7} cm`:""}</p>
@@ -380,12 +396,13 @@ function showDetail(id){
    ${s?.sectors?.length?`<h4>Sektoren (${esc(s.source)})</h4><table class="sec stack"><thead><tr><th>Sektor</th><th>Klassisch</th><th>Skating</th><th>km</th></tr></thead><tbody>
      ${s.sectors.map(x=>`<tr><td>${esc(x.name.replace(/^Sektor\s*/,""))}${x.bemerkung?`<br><small>${esc(x.bemerkung)}</small>`:""}</td><td>${pill(x.klassisch)}</td><td>${pill(x.skating)}</td><td class="r">${esc(x.km)}</td></tr>`).join("")}
    </tbody></table>`:""}
-   <div class="links"><a href="${esc(rep)}" target="_blank" rel="noopener">Loipenbericht</a><a class="alt" href="${esc(cam)}" target="_blank" rel="noopener">Webcam suchen</a></div>`;
+   <div class="links"><a href="${esc(rep)}" target="_blank" rel="noopener">Loipenbericht</a><a class="alt" href="${esc(cam)}" target="_blank" rel="noopener">${camUrl(a)?"Webcam":"Webcam suchen"}</a><a class="alt" href="${esc(route)}" target="_blank" rel="noopener">Route (Google Maps)</a></div>`;
   det.classList.add("open");
   document.getElementById("close").onclick=()=>{det.classList.remove("open");selId=null;render()};
 }
 
-document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".it");if(b)select(b.dataset.id,true)});
+document.getElementById("list").addEventListener("click",e=>{if(e.target.closest("a"))return;const b=e.target.closest(".it");if(b)select(b.dataset.id,true)});
+document.getElementById("list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("it")){e.preventDefault();select(e.target.dataset.id,true)}});
 ["q","sort","region"].forEach(id=>document.getElementById(id).addEventListener("input",()=>render()));
 document.getElementById("reload").addEventListener("click",()=>{loadStatus().then(()=>fetchWx(true))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&det.classList.contains("open"))document.getElementById("close").click()});
@@ -408,6 +425,7 @@ async function start(){
   }catch(e){ setInfo("Gebietsliste nicht gefunden – die Seite muss über GitHub Pages geöffnet werden."); return; }
   AREAS.forEach(a=>a.dist=distKm(BELP[0],BELP[1],a.lat,a.lon));
   [...new Set(AREAS.map(a=>a.region))].forEach(r=>regSel.insertAdjacentHTML("beforeend",`<option>${esc(r)}</option>`));
+  try{const r=await fetch("data/routes.json?ts="+Date.now(),{cache:"no-store"}); if(r.ok) ROUTES=await r.json();}catch(e){}
   await loadStatus();
   render();
   await fetchWx(false);
