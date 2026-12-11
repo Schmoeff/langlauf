@@ -97,6 +97,23 @@ def to_text(page):
 num = lambda s: float(s.replace(",", "."))
 KM = r"(\d+(?:[.,]\d+)?)\s*/\s*(\d+(?:[.,]\d+)?)\s*km"
 
+CAM_HOSTS = r"(roundshot|feratel|panomax|webcam|livecam|windy\.com/webcams|skiline|youtube\.com/live)"
+def find_webcams(page, base):
+    """Webcam-Links aus der Seite: zuerst externe Anbieter, dann der Webcam-Bereich von MySwitzerland."""
+    from urllib.parse import urljoin
+    ext, internal, imgs = [], [], []
+    for attr, url in re.findall(r'\b(href|src|data-src)=["\']([^"\']+)["\']', page, re.I):
+        u = html.unescape(urljoin(base, url))
+        if not u.startswith("http") or not re.search(CAM_HOSTS, u, re.I): continue
+        if re.search(r"\.(js|css)(\?|$)", u, re.I): continue
+        if "myswitzerland.com" in u: (internal if attr.lower() == "href" else imgs).append(u)
+        elif attr.lower() == "href": ext.append(u)
+        else: imgs.append(u)
+    out = []
+    for u in ext + internal + imgs:
+        if u not in out: out.append(u)
+    return out[:3]
+
 def parse_msw(t):
     d = {}
     m = re.search(r"Cross-country classic\s*" + KM, t, re.I)
@@ -116,6 +133,8 @@ def parse_msw(t):
     m = re.search(r"Season start:?\s*(\d\d\.\d\d\.\d{4})", t, re.I)
     if m: d["season_start"] = m[1]
     if re.search(r"does not provide current data", t, re.I): d["no_data"] = True
+    m = re.search(r"(?:night|illuminated)[^.]{0,60}?(\d+(?:[.,]\d+)?)\s*/\s*(\d+(?:[.,]\d+)?)\s*km", t, re.I)
+    if m: d["night_km"] = num(m[2])
     return d
 
 CLOSED = {"geschlossen", "", "-", "zu"}
@@ -151,6 +170,10 @@ def combine(area, reps):
     if snow:
         r = snow[0]
         res.update({k: r[k] for k in ("snow_low", "snow_low_alt", "snow_top", "snow_top_alt") if k in r})
+    cams = [c for r in reps for c in r.get("webcams", [])]
+    if cams: res["webcams"] = list(dict.fromkeys(cams))[:3]
+    nk = [r["night_km"] for r in reps if r.get("night_km")]
+    if nk: res["night_km"] = sum(nk)
     for k in ("last_snowfall", "report_date", "report_time", "season_start", "cond"):
         v = next((r[k] for r in reps if r.get(k)), None)
         if v: res[k] = v
@@ -171,6 +194,7 @@ def combine(area, reps):
 def main():
     import shutil
     shutil.rmtree(DEBUG / "probe", ignore_errors=True)   # Erkundungsdaten nicht mehr behalten
+    (DEBUG / "beispiel-roh.html").unlink(missing_ok=True)
     DEBUG.mkdir(parents=True, exist_ok=True)
     status, errors = {}, []
     for a in AREAS:
@@ -186,9 +210,12 @@ def main():
         reps = []
         for s in a["msw"]:
             try:
-                t = to_text(get(MSW.format(s)))
+                url = MSW.format(s); page = get(url); t = to_text(page)
                 (DEBUG / f"{s}.txt").write_text(t[:20000], encoding="utf-8")
-                reps.append(parse_msw(t))
+                if not (DEBUG / "beispiel-roh.html").exists():
+                    (DEBUG / "beispiel-roh.html").write_text(page[:400000], encoding="utf-8")
+                r = parse_msw(t); r["webcams"] = find_webcams(page, url)
+                reps.append(r)
             except Exception as e:
                 errors.append(f"{a['name']} ({s}): {e}")
             time.sleep(2)  # schonend abrufen
