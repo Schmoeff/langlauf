@@ -1,12 +1,15 @@
-name: Loipenstatus aktualisieren
-
 on:
   schedule:
-    - cron: "15 6 * * *"   # täglich 06:15 UTC = 07:15 Uhr Schweizer Winterzeit
-  workflow_dispatch:        # Knopf "Run workflow" zum Testen von Hand
+    - cron: "40 5 * * *"   # 06:40 Uhr Schweizer Winterzeit (GitHub startet oft etwas später)
+    - cron: "40 6 * * *"   # 07:40 Uhr: zweiter Lauf für späte Meldungen
+  workflow_dispatch:        # Knopf "Run workflow" zum Starten von Hand
 
 permissions:
   contents: write
+
+concurrency:
+  group: loipen
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -18,10 +21,16 @@ jobs:
           python-version: "3.12"
       - name: Loipenberichte lesen
         run: python scripts/update_status.py
+      - name: Fahrzeiten berechnen (nur bei Änderungen)
+        env:
+          HOME_ADDRESS: ${{ secrets.HOME_ADDRESS }}
+        run: python scripts/update_routes.py
       - name: Ergebnis speichern
         run: |
           git config user.name "loipen-bot"
           git config user.email "loipen-bot@users.noreply.github.com"
           git add data/status.json data/debug
+          if [ -f data/routes.json ]; then git add data/routes.json; fi
           git diff --cached --quiet || git commit -m "Loipenstatus $(date -u +%Y-%m-%d)"
+          git pull --rebase
           git push
