@@ -1,0 +1,279 @@
+{
+ "key": "b55a739822079797",
+ "updated": "2026-12-11",
+ "source": "OSRM / OpenStreetMap, Fahrzeit ohne Verkehr",
+ "areas": {
+  "gantrisch": {
+   "min": 29,
+   "km": 26
+  },
+  "linden": {
+   "min": 29,
+   "km": 26
+  },
+  "heimenschwand": {
+   "min": 32,
+   "km": 31
+  },
+  "arnisaege": {
+   "min": 31,
+   "km": 19
+  },
+  "langnau": {
+   "min": 47,
+   "km": 32
+  },
+  "kurzenei": {
+   "min": 65,
+   "km": 43
+  },
+  "oschwand": {
+   "min": 53,
+   "km": 52
+  },
+  "bumbach": {
+   "min": 55,
+   "km": 51
+  },
+  "eriz": {
+   "min": 47,
+   "km": 40
+  },
+  "sigriswil": {
+   "min": 49,
+   "km": 37
+  },
+  "beatenberg": {
+   "min": 83,
+   "km": 62
+  },
+  "habkern": {
+   "min": 86,
+   "km": 67
+  },
+  "aeschi": {
+   "min": 41,
+   "km": 41
+  },
+  "axalp": {
+   "min": 70,
+   "km": 80
+  },
+  "grindelwald": {
+   "min": 63,
+   "km": 68
+  },
+  "lauterbrunnen": {
+   "min": 59,
+   "km": 63
+  },
+  "gadmen": {
+   "min": 87,
+   "km": 96
+  },
+  "hasliberg": {
+   "min": 72,
+   "km": 82
+  },
+  "kiental": {
+   "min": 44,
+   "km": 45
+  },
+  "kandersteg": {
+   "min": 54,
+   "km": 57
+  },
+  "sunnbuel": {
+   "min": 138,
+   "km": 66
+  },
+  "elsigen": {
+   "min": 52,
+   "km": 51
+  },
+  "adelboden": {
+   "min": 58,
+   "km": 61
+  },
+  "engstligenalp": {
+   "min": 62,
+   "km": 63
+  },
+  "diemtigtal": {
+   "min": 81,
+   "km": 54
+  },
+  "oberwil": {
+   "min": 48,
+   "km": 50
+  },
+  "jaunpass": {
+   "min": 64,
+   "km": 65
+  },
+  "zweisimmen": {
+   "min": 74,
+   "km": 69
+  },
+  "ststephan": {
+   "min": 70,
+   "km": 70
+  },
+  "lenk": {
+   "min": 79,
+   "km": 78
+  },
+  "gstaad": {
+   "min": 80,
+   "km": 80
+  },
+  "magglingen": {
+   "min": 48,
+   "km": 54
+  },
+  "presdorvin": {
+   "min": 59,
+   "km": 63
+  },
+  "nods": {
+   "min": 65,
+   "km": 59
+  },
+  "bugnenets": {
+   "min": 78,
+   "km": 79
+  },
+  "montsoleil": {
+   "min": 74,
+   "km": 84
+  },
+  "goms": {
+   "min": 129,
+   "km": 132
+  },
+  "aletsch": {
+   "min": 200,
+   "km": 167
+  },
+  "belalp": {
+   "min": 228,
+   "km": 234
+  },
+  "loetschental": {
+   "min": 179,
+   "km": 217
+  },
+  "simplon": {
+   "min": 182,
+   "km": 238
+  },
+  "saasfee": {
+   "min": 179,
+   "km": 230
+  },
+  "saasgrund": {
+   "min": 177,
+   "km": 228
+  },
+  "saasalmagell": {
+   "min": 179,
+   "km": 231
+  },
+  "moosalp": {
+   "min": 178,
+   "km": 209
+  },
+  "taesch": {
+   "min": 179,
+   "km": 234
+  },
+  "leukerbad": {
+   "min": 155,
+   "km": 201
+  },
+  "gemmi": {
+   "min": 204,
+   "km": 72
+  },
+  "cransmontana": {
+   "min": 148,
+   "km": 190
+  },
+  "anzere": {
+   "min": 139,
+   "km": 180
+  },
+  "anniviers": {
+   "min": 224,
+   "km": 211
+  },
+  "nax": {
+   "min": 134,
+   "km": 178
+  },
+  "evolene": {
+   "min": 145,
+   "km": 186
+  },
+  "thyon": {
+   "min": 164,
+   "km": 184
+  },
+  "nendaz": {
+   "min": 134,
+   "km": 172
+  },
+  "verbier": {
+   "min": 132,
+   "km": 166
+  },
+  "ovronnaz": {
+   "min": 125,
+   "km": 159
+  },
+  "champex": {
+   "min": 127,
+   "km": 157
+  },
+  "vicheres": {
+   "min": 150,
+   "km": 168
+  },
+  "lafouly": {
+   "min": 140,
+   "km": 170
+  },
+  "morgins": {
+   "min": 107,
+   "km": 132
+  },
+  "champery": {
+   "min": 106,
+   "km": 131
+  },
+  "staffelegg": {
+   "min": 85,
+   "km": 100
+  },
+  "wiliberg": {
+   "min": 65,
+   "km": 82
+  },
+  "leutwil": {
+   "min": 89,
+   "km": 110
+  },
+  "lindenberg": {
+   "min": 100,
+   "km": 124
+  },
+  "langenbruck": {
+   "min": 66,
+   "km": 74
+  },
+  "wasserfallen": {
+   "min": 85,
+   "km": 96
+  }
+ }
+}
