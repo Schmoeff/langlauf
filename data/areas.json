@@ -12,7 +12,8 @@
   "hoehe": "1450–1650",
   "msw": [],
   "lzg": true,
-  "rep": "https://www.lzg.ch/"
+  "rep": "https://www.lzg.ch/",
+  "webcam": "https://www.windy.com/webcams/1291312361"
  },
  {
   "id": "linden",
@@ -301,7 +302,8 @@
   "hoehe": "1900",
   "msw": [
    "sunnbueel-kandersteg-405"
-  ]
+  ],
+  "bahn": "Seilbahn ab Kandersteg"
  },
  {
   "id": "elsigen",
@@ -346,7 +348,8 @@
   "hoehe": "1900–2000",
   "msw": [
    "engstligenalp-336"
-  ]
+  ],
+  "bahn": "Seilbahn ab Unter dem Birg"
  },
  {
   "id": "diemtigtal",
@@ -544,7 +547,8 @@
   "msw": [
    "aletsch-arena-183"
   ],
-  "nebel": false
+  "nebel": false,
+  "bahn": "Bergbahn ab Mörel/Betten"
  },
  {
   "id": "belalp",
@@ -560,7 +564,8 @@
   "msw": [
    "blatten-belalp-81"
   ],
-  "nebel": false
+  "nebel": false,
+  "bahn": "Seilbahn ab Blatten"
  },
  {
   "id": "loetschental",
@@ -608,7 +613,8 @@
   "msw": [
    "saas-fee-176"
   ],
-  "nebel": false
+  "nebel": false,
+  "bahn": "autofrei, Parkhaus am Dorfeingang"
  },
  {
   "id": "saasgrund",
@@ -698,7 +704,8 @@
   "night": 0,
   "hoehe": "2200–2350",
   "msw": [],
-  "nebel": false
+  "nebel": false,
+  "bahn": "Seilbahn ab Leukerbad"
  },
  {
   "id": "cransmontana",
@@ -917,5 +924,85 @@
   "hoehe": "1050–1200",
   "msw": [],
   "nebel": false
+ },
+ {
+  "id": "staffelegg",
+  "name": "Auenstein / Staffelegg (Gisliflue)",
+  "region": "Aargau",
+  "lat": 47.418,
+  "lon": 8.09,
+  "ele": 650,
+  "cl": 10,
+  "sk": 10,
+  "night": 0,
+  "hoehe": "600–700",
+  "msw": []
+ },
+ {
+  "id": "wiliberg",
+  "name": "Kalthof – Wiliberg",
+  "region": "Aargau",
+  "lat": 47.27,
+  "lon": 7.955,
+  "ele": 665,
+  "cl": 6.7,
+  "sk": 6.7,
+  "night": 0,
+  "hoehe": "645–684",
+  "msw": []
+ },
+ {
+  "id": "leutwil",
+  "name": "Leutwil (Moos)",
+  "region": "Aargau",
+  "lat": 47.31,
+  "lon": 8.222,
+  "ele": 640,
+  "cl": 3,
+  "sk": 3,
+  "night": 3,
+  "hoehe": "640",
+  "msw": []
+ },
+ {
+  "id": "lindenberg",
+  "name": "Lindenberg (Horben)",
+  "region": "Aargau",
+  "lat": 47.248,
+  "lon": 8.33,
+  "ele": 820,
+  "cl": 21,
+  "sk": 21,
+  "night": 4.2,
+  "hoehe": "776–861",
+  "msw": []
+ },
+ {
+  "id": "langenbruck",
+  "name": "Langenbruck / Bärenwil",
+  "region": "Baselbiet",
+  "lat": 47.352,
+  "lon": 7.775,
+  "ele": 810,
+  "cl": 6,
+  "sk": 6,
+  "night": 1.7,
+  "hoehe": "810",
+  "msw": []
+ },
+ {
+  "id": "wasserfallen",
+  "name": "Reigoldswil – Wasserfallen / Waldweid",
+  "region": "Baselbiet",
+  "lat": 47.38,
+  "lon": 7.672,
+  "ele": 1000,
+  "cl": 4,
+  "sk": 4,
+  "night": 0,
+  "hoehe": "980–1040",
+  "msw": [
+   "wasserfallen-241"
+  ]
  }
 ]
