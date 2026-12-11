@@ -65,7 +65,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;heig
 .lh span:nth-child(n+3){text-align:center;line-height:1.15}
 .ex{display:contents}.ex>span{font-size:12px;text-align:center;color:var(--mute);line-height:1.15}
 .ex .nt.y{color:#6b4fd7;font-weight:600}.ex a{color:var(--snow);font-weight:600;text-decoration:underline;display:inline-block;padding:10px 2px;margin:-10px 0}
-.ex .dr b{display:block;font-size:14px;color:var(--ink)}
+.ex .dr b{display:block;font-size:14px;color:var(--ink)}.ex a.rt{text-decoration:none;color:var(--mute);font-weight:400}.ex a.rt:hover b,.ex a.rt:hover{text-decoration:underline}
 @media(max-width:600px){.lh{display:none}.it{grid-template-columns:auto minmax(0,1fr) 76px 62px}
  .ex{display:flex;flex-wrap:wrap;gap:4px 14px;grid-column:2/-1;grid-row:3}.ex>span{text-align:left}.ex>span::before{content:attr(data-l) ": ";color:var(--mute);font-weight:400}
  .ex .dr b{display:inline;font-size:12px}.it .snow{grid-column:4}}
@@ -179,6 +179,7 @@ function stKey(a){const s=stOf(a);return s&&ST[s.status]?s.status:""}
 function totalKm(a){const s=stOf(a);return s?.total_km||Math.max(a.cl,a.sk)}
 function drive(a){return ROUTES.areas?.[a.id]||null}
 function fmtMin(m){return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")}
+function routeUrl(a){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+a.lat+","+a.lon}
 function camUrl(a){return a.webcam||stOf(a)?.webcams?.[0]||null}
 function nightKm(a){return stOf(a)?.night_km||a.night||0}
 function openText(a){
@@ -339,7 +340,7 @@ function render(){
         <span class="fogc ${fogFor(a,0).cls}" data-l="Hochnebel" title="${esc(fogFor(a,0).title)}">${esc(fogFor(a,0).txt)}</span>
         <span class="nt${nightKm(a)?" y":""}" data-l="Nachtloipe" title="${nightKm(a)?esc(nightKm(a))+" km beleuchtet":"keine Nachtloipe bekannt"}">${nightKm(a)?"ja":"–"}</span>
         <span class="cm" data-l="Webcam">${camUrl(a)?`<a href="${esc(camUrl(a))}" target="_blank" rel="noopener">Link</a>`:"–"}</span>
-        <span class="dr" data-l="Anfahrt" title="${a.bahn?esc("+ "+a.bahn):"Auto, ohne Verkehr"}">${drive(a)?`<b>${fmtMin(drive(a).min)}${a.bahn?"*":""}</b> ${drive(a).km} km`:"–"}</span>
+        <span class="dr" data-l="Anfahrt" title="${a.bahn?esc("+ "+a.bahn):"Auto, ohne Verkehr"}"><a class="rt" href="${esc(routeUrl(a))}" target="_blank" rel="noopener">${drive(a)?`<b>${fmtMin(drive(a).min)}${a.bahn?"*":""}</b> ${drive(a).km} km`:"Route"}</a></span>
       </span>
       <span class="snow"><b>${sn?sn.cm+" cm":"–"}</b>${sn?.src==="Modell"?"Modell":"offiziell"}</span>
       <span class="sub">${esc(a.region)} · ${esc(openText(a))} · Schnee ${ls?esc(ls.txt):"–"}${a.bahn?" · * "+esc(a.bahn):""}</span>
@@ -372,7 +373,7 @@ function showDetail(id){
   const enc=encodeURIComponent, srcUrl=s?.urls?.[0];
   const rep = srcUrl || a.rep || "https://www.google.com/search?q="+enc("Loipenbericht "+a.name);
   const cam = camUrl(a) || "https://www.google.com/search?q="+enc("Webcam Langlauf "+a.name);
-  const dv=drive(a), route="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+a.lat+","+a.lon;
+  const dv=drive(a), route=routeUrl(a);
   const stTxt = k==="offen"?`${s.open_km} / ${totalKm(a)} km offen`:k==="saisonstart"?`Saisonstart ${esc(s.season_start)}`:ST[k][0];
   const tech = s && s.total_cl!=null ? `Klassisch ${s.open_cl}/${s.total_cl} km · Skating ${s.open_sk}/${s.total_sk} km` : `Loipen klassisch ${a.cl} km · Skating ${a.sk} km (Stammdaten)`;
   const srcTxt = s ? `Quelle: ${esc(s.source)}${s.report_date?`, Meldung vom ${esc(s.report_date)}${s.report_time?" "+esc(s.report_time):""}`:""}${s.cond?` · Zustand: ${esc(COND[s.cond]||s.cond)}`:""}`
