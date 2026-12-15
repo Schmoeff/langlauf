@@ -52,19 +52,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;heig
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 #list{overflow-y:auto;flex:1}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) 76px 58px 46px 50px 60px 62px;gap:2px 8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) 76px 64px 58px 46px 50px 60px 62px;gap:2px 8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
 .it:hover,.it.sel{background:var(--card)}.it:focus-visible{outline:3px solid var(--snow);outline-offset:-3px}
 .it.sel{box-shadow:inset 4px 0 0 var(--acc)}
 .it h3{font-size:18px}
 .it .sub{grid-column:2/-1;font-size:13px;color:var(--mute)}
-.it .snow{grid-column:8;grid-row:1;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.it .snow{grid-column:9;grid-row:1;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
 .it .snow b{display:block;font-size:18px;color:var(--snow)}
 .wxi{display:flex;gap:2px}.wxi svg{width:24px;height:24px}
 .fogc{font-size:12px;line-height:1.15;text-align:center;color:var(--mute)}.fogc.up{color:#b07800;font-weight:600}.fogc.in{color:#5b6b7f}
-.lh{display:grid;grid-template-columns:auto minmax(0,1fr) 76px 58px 46px 50px 60px 62px;gap:2px 8px;padding:6px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
+.lh{display:grid;grid-template-columns:auto minmax(0,1fr) 76px 64px 58px 46px 50px 60px 62px;gap:2px 8px;padding:6px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--card)}
 .lh span:nth-child(n+3){text-align:center;line-height:1.15}
 .ex{display:contents}.ex>span{font-size:12px;text-align:center;color:var(--mute);line-height:1.15}
-.ex .nt.y{color:#6b4fd7;font-weight:600}.ex a{color:var(--snow);font-weight:600;text-decoration:underline;display:inline-block;padding:10px 2px;margin:-10px 0}
+.ex .zs .pill{font-size:10px;padding:2px 5px;white-space:normal;line-height:1.2}.ex .nt.y{color:#6b4fd7;font-weight:600}.ex a{color:var(--snow);font-weight:600;text-decoration:underline;display:inline-block;padding:10px 2px;margin:-10px 0}
 .ex .dr b{display:block;font-size:14px;color:var(--ink)}.ex a.rt{text-decoration:none;color:var(--mute);font-weight:400}.ex a.rt:hover b,.ex a.rt:hover{text-decoration:underline}
 @media(max-width:600px){.lh{display:none}.it{grid-template-columns:auto minmax(0,1fr) 76px 62px}
  .ex{display:flex;flex-wrap:wrap;gap:4px 14px;grid-column:2/-1;grid-row:3}.ex>span{text-align:left}.ex>span::before{content:attr(data-l) ": ";color:var(--mute);font-weight:400}
@@ -96,7 +96,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;heig
       <span><i class="dot" style="background:var(--unk)"></i>keine Meldung</span>
     </div>
     <div id="fogbar">Hochnebel-Prognose wird berechnet …</div>
-    <div class="lh"><span style="width:14px"></span><span>Gebiet</span><span>Heute · Mo · Di</span><span>Hoch&shy;nebel</span><span>Nacht&shy;loipe</span><span>Webcam</span><span>Anfahrt</span><span>Schnee</span></div>
+    <div class="lh"><span style="width:14px"></span><span>Gebiet</span><span>Heute · Mo · Di</span><span>Zu&shy;stand</span><span>Hoch&shy;nebel</span><span>Nacht&shy;loipe</span><span>Webcam</span><span>Anfahrt</span><span>Schnee</span></div>
     <div id="list"></div>
   </aside>
 </main>
@@ -151,8 +151,11 @@ const ST = {
   offen:["offen","var(--ok)","#1f9d55"], geschlossen:["geschlossen","var(--no)","#c62828"],
   saisonstart:["Saisonstart","var(--soon)","#6b7fd7"], "":["keine Meldung","var(--unk)","#8a97a8"]};
 const WC = c => c==null?"–":c===0?"Klar":c<=1?"Meist klar":c===2?"Teils bewölkt":c===3?"Bedeckt":c<=48?"Nebel":c<=55?"Niesel":c<=57?"Gefr. Niesel":c===61?"Leichter Regen":c<=65?"Regen":c<=67?"Gefr. Regen":c===71?"Leichter Schnee":c===73?"Schnee":c===75?"Starker Schnee":c===77?"Schneegriesel":c<=82?"Regenschauer":c<=86?"Schneeschauer":"Gewitter";
-const COND = {"very good":"sehr gut",good:"gut","fair-good":"mittel bis gut",fair:"mittel",poor:"schlecht",closed:"geschlossen","no info":"keine Angabe","end of season":"Saisonende"};
-const PILL={geschlossen:"#c62828",fahrbar:"#e08a00",mittel:"#d9b400",gut:"#1f9d55","sehr gut":"#1f9d55"};
+const COND = {"very good":"sehr gut",good:"gut","fair-good":"mittel bis gut",fair:"mittel",poor:"schlecht",closed:"geschlossen","no info":"keine Angabe","end of season":"Saisonende","good-fair":"gut bis mittel","on request":"auf Anfrage"};
+const PILL={geschlossen:"#c62828",schlecht:"#c62828",fahrbar:"#e08a00",mittel:"#b89400","gut bis mittel":"#5f9e2f",gut:"#1f9d55","sehr gut":"#137a3e"};
+// Loipenzustand (gut, fahrbar …) nur für offene Gebiete mit aktueller Meldung
+function zustandOf(a){const s=stOf(a);return s&&s.status==="offen"&&s.zustand?s.zustand:""}
+function zustandTitle(a){const s=stOf(a);if(!s) return "keine Meldung";if(s.status!=="offen") return "Loipen nicht offen";return s.zustand?"Loipenzustand laut "+s.source+(s.report_date?", Meldung vom "+s.report_date:""):"kein Zustand gemeldet"}
 function pill(v){v=String(v||"–");return `<span class="pill" style="background:${PILL[v]||"#8a97a8"}">${esc(v)}</span>`}
 const TAGE = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 // Wetter in 5 Kategorien
@@ -337,6 +340,7 @@ function render(){
       <h3>${esc(a.name)}</h3>
       <span class="wxi">${wxIcons(i)}</span>
       <span class="ex">
+        <span class="zs" data-l="Zustand" title="${esc(zustandTitle(a))}">${zustandOf(a)?pill(zustandOf(a)):"–"}</span>
         <span class="fogc ${fogFor(a,0).cls}" data-l="Hochnebel" title="${esc(fogFor(a,0).title)}">${esc(fogFor(a,0).txt)}</span>
         <span class="nt${nightKm(a)?" y":""}" data-l="Nachtloipe" title="${nightKm(a)?esc(nightKm(a))+" km beleuchtet":"keine Nachtloipe bekannt"}">${nightKm(a)?"ja":"–"}</span>
         <span class="cm" data-l="Webcam">${camUrl(a)?`<a href="${esc(camUrl(a))}" target="_blank" rel="noopener">Link</a>`:"–"}</span>
@@ -376,7 +380,7 @@ function showDetail(id){
   const dv=drive(a), route=routeUrl(a);
   const stTxt = k==="offen"?`${s.open_km} / ${totalKm(a)} km offen`:k==="saisonstart"?`Saisonstart ${esc(s.season_start)}`:ST[k][0];
   const tech = s && s.total_cl!=null ? `Klassisch ${s.open_cl}/${s.total_cl} km · Skating ${s.open_sk}/${s.total_sk} km` : `Loipen klassisch ${a.cl} km · Skating ${a.sk} km (Stammdaten)`;
-  const srcTxt = s ? `Quelle: ${esc(s.source)}${s.report_date?`, Meldung vom ${esc(s.report_date)}${s.report_time?" "+esc(s.report_time):""}`:""}${s.cond?` · Zustand: ${esc(COND[s.cond]||s.cond)}`:""}`
+  const srcTxt = s ? `Quelle: ${esc(s.source)}${s.report_date?`, Meldung vom ${esc(s.report_date)}${s.report_time?" "+esc(s.report_time):""}`:""}${zustandOf(a)?` · Zustand: ${esc(zustandOf(a))}`:s.cond&&s.status==="offen"?` · Zustand: ${esc(COND[s.cond]||s.cond)}`:""}`
                    : "Für dieses Gebiet gibt es noch keine automatische Quelle.";
   det.innerHTML=`
    <div class="dh"><div><h2>${esc(a.name)}</h2><p>${esc(a.region)} · ${esc(a.hoehe)} m ü. M. · ${dv?`Anfahrt Auto ${fmtMin(dv.min)}, ${dv.km} km (ohne Verkehr)`:`${Math.round(a.dist)} km Luftlinie ab Belp`}${a.bahn?" · + "+esc(a.bahn):""}${nightKm(a)?` · Nachtloipe ${esc(nightKm(a))} km`:""}</p></div>
