@@ -114,14 +114,29 @@ def find_webcams(page, base):
         if u not in out: out.append(u)
     return out[:3]
 
+# Loipenzustand: Begriffe von MySwitzerland und vom Langlaufzentrum Gantrisch,
+# übersetzt in eine gemeinsame Skala (höher = besser)
+CONDS = r"(very good|good-fair|fair-good|good|fair|poor|closed|no info|end of season|on request)"
+ZUSTAND = {"very good": "sehr gut", "good": "gut", "good-fair": "gut bis mittel", "fair-good": "gut bis mittel",
+           "fair": "mittel", "poor": "schlecht",
+           "sehr gut": "sehr gut", "gut": "gut", "mittel": "mittel", "fahrbar": "fahrbar", "schlecht": "schlecht"}
+RANG = {"sehr gut": 6, "gut": 5, "gut bis mittel": 4, "mittel": 3, "fahrbar": 2, "schlecht": 1}
+
+def best_zustand(words):
+    """Bester bekannter Zustand aus einer Liste von Begriffen, sonst None."""
+    z = [ZUSTAND[w] for w in words if w in ZUSTAND]
+    return max(z, key=RANG.get) if z else None
+
 def parse_msw(t):
     d = {}
     m = re.search(r"Cross-country classic\s*" + KM, t, re.I)
     if m: d["open_cl"], d["total_cl"] = num(m[1]), num(m[2])
     m = re.search(r"Cross-country\W*skating\s*" + KM, t, re.I)
     if m: d["open_sk"], d["total_sk"] = num(m[1]), num(m[2])
-    m = re.search(r"Cross-country classic\s*" + KM + r"\s*Conditions\s+([a-z\- ]+?)\s+Cross", t, re.I)
-    if m: d["cond"] = m[3].strip()
+    m = re.search(r"Cross-country classic\s*" + KM + r"\s*Conditions\s+" + CONDS, t, re.I)
+    if m: d["cond"] = d["cond_cl"] = m[3].lower()
+    m = re.search(r"Cross-country\W*skating\s*" + KM + r"\s*Conditions\s+" + CONDS, t, re.I)
+    if m: d["cond_sk"] = m[3].lower()
     m = re.search(r"Depth of snow in resort at (\d+) met(?:re|er)s?\s*(\d+)\s*cm", t, re.I)
     if m: d["snow_low_alt"], d["snow_low"] = int(m[1]), int(m[2])
     m = re.search(r"Depth of snow on upper runs at (\d+) met(?:re|er)s?\s*(\d+)\s*cm", t, re.I)
@@ -152,6 +167,8 @@ def parse_lzg_json(j):
          "open_cl": oc, "total_cl": tot, "open_sk": osk, "total_sk": tot,
          "open_km": max(oc, osk), "total_km": tot}
     d["status"] = "offen" if d["open_km"] > 0 else "geschlossen"
+    z = best_zustand([x for sec in secs for x in (sec["klassisch"], sec["skating"])])
+    if z and d["status"] == "offen": d["zustand"] = z
     if upd:
         t = datetime.fromisoformat(upd.replace("Z", "+00:00")).astimezone(TZ)
         d["report_date"], d["report_time"] = t.strftime("%d.%m.%Y"), t.strftime("%H:%M")
@@ -174,7 +191,7 @@ def combine(area, reps):
     if cams: res["webcams"] = list(dict.fromkeys(cams))[:3]
     nk = [r["night_km"] for r in reps if r.get("night_km")]
     if nk: res["night_km"] = sum(nk)
-    for k in ("last_snowfall", "report_date", "report_time", "season_start", "cond"):
+    for k in ("last_snowfall", "report_date", "report_time", "season_start"):
         v = next((r[k] for r in reps if r.get(k)), None)
         if v: res[k] = v
     if use:
@@ -183,6 +200,11 @@ def combine(area, reps):
         res.update(open_cl=round(oc, 1), total_cl=round(tc, 1), open_sk=round(os_, 1), total_sk=round(ts, 1))
         res["open_km"] = round(max(oc, os_), 1); res["total_km"] = round(max(tc, ts), 1)
         res["status"] = "offen" if res["open_km"] > 0 else "geschlossen"
+        if res["status"] == "offen":   # Zustand nur aus aktuellen Meldungen offener Gebiete
+            c = next((r["cond"] for r in use if r.get("cond")), None)
+            if c: res["cond"] = c
+            z = best_zustand([w for r in use for w in (r.get("cond_cl"), r.get("cond_sk"))])
+            if z: res["zustand"] = z
     elif any(r.get("season_start") for r in reps):
         res["status"] = "saisonstart"
     else:
@@ -202,7 +224,7 @@ def main():
             try:
                 status[a["id"]] = parse_lzg_json(json.loads(get(LZG_URL)))
                 s_ = status[a["id"]]
-                print(f"{a['name']}: {s_['open_km']}/{s_['total_km']} km offen (LZG)"); continue
+                print(f"{a['name']}: {s_['open_km']}/{s_['total_km']} km offen, {s_.get('zustand','–')} (LZG)"); continue
             except Exception as e:
                 errors.append(f"{a['name']}: LZG {e}")
         if not a["msw"]:
@@ -222,7 +244,7 @@ def main():
         if reps:
             status[a["id"]] = combine(a, reps)
             s = status[a["id"]]
-            print(f"{a['name']}: {s['status']} {s.get('open_km','')}/{s.get('total_km','')} km, "
+            print(f"{a['name']}: {s['status']} {s.get('open_km','')}/{s.get('total_km','')} km, {s.get('zustand','–')}, "
                   f"Schnee {s.get('snow_low','–')}/{s.get('snow_top','–')} cm")
     OUT.write_text(json.dumps({"updated": datetime.now(TZ).isoformat(timespec="minutes"),
                                "areas": status, "errors": errors}, ensure_ascii=False, indent=1), encoding="utf-8")
