@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:19+01:00",
+ "updated": "2026-12-18T08:44+01:00",
  "areas": {
   "gantrisch": {
    "source": "Langlaufzentrum Gantrisch",
@@ -145,16 +145,18 @@
     "https://snow.myswitzerland.com/snow_reports/habkern-97/#picto-webcam"
    ],
    "last_snowfall": "23.11.2026",
-   "report_date": "16.12.2026",
-   "report_time": "07:50",
+   "report_date": "18.12.2026",
+   "report_time": "07:33",
    "season_start": "20.12.2026",
-   "open_cl": 0.0,
+   "open_cl": 11.0,
    "total_cl": 11.0,
-   "open_sk": 0.0,
+   "open_sk": 11.0,
    "total_sk": 11.0,
-   "open_km": 0.0,
+   "open_km": 11.0,
    "total_km": 11.0,
-   "status": "geschlossen"
+   "status": "offen",
+   "cond": "good-fair",
+   "zustand": "gut"
   },
   "aeschi": {
    "source": "MySwitzerland",
@@ -165,8 +167,8 @@
     "https://snow.myswitzerland.com/snow_reports/aeschi-aeschiried-101/#picto-webcam"
    ],
    "last_snowfall": "15.03.2026",
-   "report_date": "17.12.2026",
-   "report_time": "08:08",
+   "report_date": "18.12.2026",
+   "report_time": "07:36",
    "open_cl": 0.0,
    "total_cl": 35.0,
    "open_sk": 0.0,
@@ -202,15 +204,17 @@
     "https://snow.myswitzerland.com/snow_reports/grindelwald-jungfrau-region-228/#picto-webcam"
    ],
    "last_snowfall": "23.11.2026",
-   "report_date": "16.12.2026",
-   "report_time": "07:40",
-   "open_cl": 0.0,
+   "report_date": "18.12.2026",
+   "report_time": "08:26",
+   "open_cl": 9.0,
    "total_cl": 9.0,
-   "open_sk": 0.0,
+   "open_sk": 10.0,
    "total_sk": 10.0,
-   "open_km": 0.0,
+   "open_km": 10.0,
    "total_km": 10.0,
-   "status": "geschlossen"
+   "status": "offen",
+   "cond": "good",
+   "zustand": "gut"
   },
   "lauterbrunnen": {
    "source": "MySwitzerland",
@@ -227,25 +231,10 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/gadmen-275/"
    ],
-   "snow_low": 18,
-   "snow_low_alt": 1205,
-   "snow_top": 18,
-   "snow_top_alt": 1250,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/gadmen-275/#picto-webcam"
    ],
-   "last_snowfall": "27.11.2026",
-   "report_date": "17.12.2026",
-   "report_time": "07:56",
-   "open_cl": 10.0,
-   "total_cl": 16.0,
-   "open_sk": 15.0,
-   "total_sk": 20.0,
-   "open_km": 15.0,
-   "total_km": 20.0,
-   "status": "offen",
-   "cond": "good",
-   "zustand": "gut"
+   "status": "keine Meldung"
   },
   "hasliberg": {
    "source": "MySwitzerland",
@@ -289,14 +278,14 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/kandersteg-96/"
    ],
-   "snow_low": 1,
+   "snow_low": 0,
    "snow_low_alt": 1176,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/kandersteg-96/#picto-webcam"
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:00",
    "open_cl": 3.0,
    "total_cl": 64.1,
    "open_sk": 3.6,
@@ -355,7 +344,7 @@
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "03:00",
+   "report_time": "08:12",
    "open_cl": 3.5,
    "total_cl": 21.0,
    "open_sk": 3.5,
@@ -442,7 +431,7 @@
    ],
    "last_snowfall": "25.11.2026",
    "report_date": "18.12.2026",
-   "report_time": "03:00",
+   "report_time": "08:12",
    "open_cl": 0.4,
    "total_cl": 35.9,
    "open_sk": 0.4,
@@ -465,7 +454,7 @@
    ],
    "last_snowfall": "13.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "04:02",
+   "report_time": "08:15",
    "open_cl": 34.7,
    "total_cl": 110.9,
    "open_sk": 34.7,
@@ -506,14 +495,14 @@
    ],
    "snow_low": 43,
    "snow_low_alt": 1350,
-   "snow_top": 94,
+   "snow_top": 92,
    "snow_top_alt": 1600,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/goms-272/#picto-webcam"
    ],
    "last_snowfall": "14.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "03:00",
+   "report_time": "08:05",
    "open_cl": 86.0,
    "total_cl": 103.2,
    "open_sk": 89.4,
@@ -529,25 +518,10 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/aletsch-arena-183/"
    ],
-   "snow_low": 55,
-   "snow_low_alt": 1950,
-   "snow_top": 72,
-   "snow_top_alt": 2500,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/aletsch-arena-183/#picto-webcam"
    ],
-   "last_snowfall": "11.12.2026",
-   "report_date": "17.12.2026",
-   "report_time": "09:20",
-   "open_cl": 3.0,
-   "total_cl": 7.0,
-   "open_sk": 3.1,
-   "total_sk": 7.1,
-   "open_km": 3.1,
-   "total_km": 7.1,
-   "status": "offen",
-   "cond": "good",
-   "zustand": "gut"
+   "status": "keine Meldung"
   },
   "belalp": {
    "source": "MySwitzerland",
@@ -556,13 +530,13 @@
    ],
    "snow_low": 0,
    "snow_low_alt": 1322,
-   "snow_top": 91,
+   "snow_top": 90,
    "snow_top_alt": 2554,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/blatten-belalp-81/#picto-webcam"
    ],
    "report_date": "18.12.2026",
-   "report_time": "04:02",
+   "report_time": "07:42",
    "open_cl": 0,
    "total_cl": 0,
    "open_sk": 0.0,
@@ -576,14 +550,14 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/lauchernalp-loetschental-178/"
    ],
-   "snow_top": 137,
+   "snow_top": 136,
    "snow_top_alt": 2720,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/lauchernalp-loetschental-178/#picto-webcam"
    ],
    "last_snowfall": "13.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "07:11",
+   "report_time": "08:36",
    "open_cl": 0.0,
    "total_cl": 9.0,
    "open_sk": 0.0,
@@ -612,14 +586,14 @@
    ],
    "snow_low": 24,
    "snow_low_alt": 1800,
-   "snow_top": 103,
+   "snow_top": 120,
    "snow_top_alt": 3600,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/saas-fee-176/#picto-webcam"
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "03:49",
+   "report_time": "07:59",
    "open_cl": 0.0,
    "total_cl": 24.0,
    "open_sk": 0.0,
@@ -642,8 +616,7 @@
    ],
    "last_snowfall": "26.03.2026",
    "report_date": "18.12.2026",
-   "report_time": "07:00",
-   "season_start": "19.12.2026",
+   "report_time": "08:31",
    "open_cl": 0.0,
    "total_cl": 24.0,
    "open_sk": 0.0,
@@ -727,7 +700,7 @@
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:03",
    "open_cl": 0.0,
    "total_cl": 3.0,
    "open_sk": 0,
@@ -787,7 +760,7 @@
    ],
    "last_snowfall": "13.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "05:10",
+   "report_time": "08:41",
    "open_cl": 5.0,
    "total_cl": 20.6,
    "open_sk": 5.0,
@@ -795,7 +768,8 @@
    "open_km": 5.0,
    "total_km": 20.6,
    "status": "offen",
-   "cond": "closed"
+   "cond": "good",
+   "zustand": "gut"
   },
   "nendaz": {
    "source": "MySwitzerland",
@@ -811,7 +785,7 @@
    ],
    "last_snowfall": "22.11.2026",
    "report_date": "18.12.2026",
-   "report_time": "04:02",
+   "report_time": "08:41",
    "open_cl": 0.0,
    "total_cl": 7.7,
    "open_sk": 0.0,
@@ -832,7 +806,7 @@
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "18.12.2026",
-   "report_time": "05:10",
+   "report_time": "08:41",
    "open_cl": 5.0,
    "total_cl": 5.0,
    "open_sk": 5.0,
@@ -855,7 +829,7 @@
    ],
    "last_snowfall": "31.03.2026",
    "report_date": "18.12.2026",
-   "report_time": "04:02",
+   "report_time": "07:56",
    "open_cl": 0.0,
    "total_cl": 4.0,
    "open_sk": 0.0,
