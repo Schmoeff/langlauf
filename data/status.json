@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T07:13+01:00",
+ "updated": "2026-12-20T08:32+01:00",
  "areas": {
   "gantrisch": {
    "source": "Langlaufzentrum Gantrisch",
@@ -101,8 +101,8 @@
     "https://snow.myswitzerland.com/snow_reports/bumbach-schangnau-234/#picto-webcam"
    ],
    "last_snowfall": "20.02.2026",
-   "report_date": "19.12.2026",
-   "report_time": "07:58",
+   "report_date": "20.12.2026",
+   "report_time": "08:14",
    "open_cl": 0.0,
    "total_cl": 10.0,
    "open_sk": 0.0,
@@ -146,8 +146,8 @@
     "https://snow.myswitzerland.com/snow_reports/habkern-97/#picto-webcam"
    ],
    "last_snowfall": "23.11.2026",
-   "report_date": "19.12.2026",
-   "report_time": "08:28",
+   "report_date": "20.12.2026",
+   "report_time": "07:43",
    "open_cl": 11.0,
    "total_cl": 11.0,
    "open_sk": 11.0,
@@ -234,8 +234,8 @@
     "https://snow.myswitzerland.com/snow_reports/gadmen-275/#picto-webcam"
    ],
    "last_snowfall": "27.11.2026",
-   "report_date": "19.12.2026",
-   "report_time": "07:58",
+   "report_date": "20.12.2026",
+   "report_time": "08:09",
    "open_cl": 10.0,
    "total_cl": 16.0,
    "open_sk": 15.0,
@@ -290,19 +290,18 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/kandersteg-96/"
    ],
-   "snow_low": 0,
+   "snow_low": 1,
    "snow_low_alt": 1176,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/kandersteg-96/#picto-webcam"
    ],
-   "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
-   "open_cl": 3.0,
+   "report_time": "08:14",
+   "open_cl": 4.5,
    "total_cl": 64.1,
-   "open_sk": 3.6,
+   "open_sk": 4.8,
    "total_sk": 64.1,
-   "open_km": 3.6,
+   "open_km": 4.8,
    "total_km": 64.1,
    "status": "offen",
    "cond": "good",
@@ -351,9 +350,8 @@
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/adelboden-102/#picto-webcam"
    ],
-   "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "05:38",
+   "report_time": "08:12",
    "open_cl": 5.0,
    "total_cl": 21.0,
    "open_sk": 5.0,
@@ -394,14 +392,14 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/jaunpass-boltigen-226/"
    ],
-   "snow_top": 40,
+   "snow_top": 57,
    "snow_top_alt": 1680,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/jaunpass-boltigen-226/#picto-webcam"
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "07:01",
+   "report_time": "07:23",
    "open_cl": 11.0,
    "total_cl": 15.0,
    "open_sk": 11.0,
@@ -449,7 +447,7 @@
    ],
    "last_snowfall": "25.11.2026",
    "report_date": "20.12.2026",
-   "report_time": "03:00",
+   "report_time": "07:59",
    "open_cl": 6.3,
    "total_cl": 35.9,
    "open_sk": 6.3,
@@ -465,14 +463,13 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/ferienregion-gstaad-227/"
    ],
-   "snow_low": 0,
+   "snow_low": 3,
    "snow_low_alt": 1050,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/ferienregion-gstaad-227/#picto-webcam"
    ],
-   "last_snowfall": "13.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:07",
    "open_cl": 34.7,
    "total_cl": 110.9,
    "open_sk": 34.7,
@@ -511,16 +508,15 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/goms-272/"
    ],
-   "snow_low": 40,
+   "snow_low": 45,
    "snow_low_alt": 1350,
-   "snow_top": 80,
+   "snow_top": 78,
    "snow_top_alt": 1600,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/goms-272/#picto-webcam"
    ],
-   "last_snowfall": "14.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "03:00",
+   "report_time": "08:05",
    "open_cl": 86.0,
    "total_cl": 103.2,
    "open_sk": 89.4,
@@ -536,25 +532,10 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/aletsch-arena-183/"
    ],
-   "snow_low": 54,
-   "snow_low_alt": 1950,
-   "snow_top": 71,
-   "snow_top_alt": 2500,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/aletsch-arena-183/#picto-webcam"
    ],
-   "last_snowfall": "11.12.2026",
-   "report_date": "19.12.2026",
-   "report_time": "09:32",
-   "open_cl": 3.0,
-   "total_cl": 7.0,
-   "open_sk": 3.1,
-   "total_sk": 7.1,
-   "open_km": 3.1,
-   "total_km": 7.1,
-   "status": "offen",
-   "cond": "good",
-   "zustand": "gut"
+   "status": "keine Meldung"
   },
   "belalp": {
    "source": "MySwitzerland",
@@ -563,13 +544,13 @@
    ],
    "snow_low": 0,
    "snow_low_alt": 1322,
-   "snow_top": 89,
+   "snow_top": 100,
    "snow_top_alt": 2554,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/blatten-belalp-81/#picto-webcam"
    ],
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "07:22",
    "open_cl": 0,
    "total_cl": 0,
    "open_sk": 0.0,
@@ -583,14 +564,13 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/lauchernalp-loetschental-178/"
    ],
-   "snow_top": 134,
+   "snow_top": 145,
    "snow_top_alt": 2720,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/lauchernalp-loetschental-178/#picto-webcam"
    ],
-   "last_snowfall": "13.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "07:44",
    "open_cl": 0.0,
    "total_cl": 9.0,
    "open_sk": 0.0,
@@ -626,7 +606,7 @@
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "03:51",
+   "report_time": "07:59",
    "open_cl": 0.0,
    "total_cl": 24.0,
    "open_sk": 0.0,
@@ -649,7 +629,7 @@
    ],
    "last_snowfall": "26.03.2026",
    "report_date": "20.12.2026",
-   "report_time": "07:01",
+   "report_time": "08:29",
    "open_cl": 0.0,
    "total_cl": 24.0,
    "open_sk": 0.0,
@@ -708,14 +688,13 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/crans-montana-142/"
    ],
-   "snow_low": 0,
+   "snow_low": 7,
    "snow_low_alt": 1500,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/crans-montana-142/#picto-webcam"
    ],
-   "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "07:40",
    "open_cl": 0.0,
    "total_cl": 18.4,
    "open_sk": 0.0,
@@ -736,7 +715,7 @@
    ],
    "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:06",
    "open_cl": 0.0,
    "total_cl": 3.0,
    "open_sk": 0,
@@ -795,15 +774,15 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/thyon-4-vallees-143/"
    ],
-   "snow_low": 30,
+   "snow_low": 50,
    "snow_low_alt": 1800,
-   "snow_top": 100,
+   "snow_top": 120,
    "snow_top_alt": 2700,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/thyon-4-vallees-143/#picto-webcam"
    ],
    "report_date": "20.12.2026",
-   "report_time": "05:10",
+   "report_time": "08:09",
    "open_cl": 5.0,
    "total_cl": 20.6,
    "open_sk": 5.0,
@@ -821,14 +800,13 @@
    ],
    "snow_low": 15,
    "snow_low_alt": 1350,
-   "snow_top": 46,
+   "snow_top": 55,
    "snow_top_alt": 3330,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/nendaz-4-vallees-139/#picto-webcam"
    ],
-   "last_snowfall": "22.11.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:28",
    "open_cl": 0.0,
    "total_cl": 7.7,
    "open_sk": 0.0,
@@ -842,14 +820,13 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/verbier-132/"
    ],
-   "snow_low": 10,
+   "snow_low": 20,
    "snow_low_alt": 1500,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/verbier-132/#picto-webcam"
    ],
-   "last_snowfall": "11.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "05:10",
+   "report_time": "08:09",
    "open_cl": 5.0,
    "total_cl": 5.0,
    "open_sk": 5.0,
@@ -871,7 +848,7 @@
     "https://snow.myswitzerland.com/snow_reports/ovronnaz-138/#picto-webcam"
    ],
    "report_date": "20.12.2026",
-   "report_time": "06:22",
+   "report_time": "08:10",
    "open_cl": 0.0,
    "total_cl": 4.0,
    "open_sk": 0.0,
@@ -892,7 +869,7 @@
    ],
    "last_snowfall": "22.11.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:31",
    "open_cl": 0.0,
    "total_cl": 12.0,
    "open_sk": 0.0,
@@ -931,9 +908,8 @@
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/la-fouly-141/#picto-webcam"
    ],
-   "last_snowfall": "12.12.2026",
    "report_date": "20.12.2026",
-   "report_time": "04:03",
+   "report_time": "08:22",
    "open_cl": 9.9,
    "total_cl": 10.3,
    "open_sk": 9.9,
