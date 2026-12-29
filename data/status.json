@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:56+01:00",
+ "updated": "2026-12-29T08:54+01:00",
  "areas": {
   "gantrisch": {
    "source": "Langlaufzentrum Gantrisch",
@@ -40,7 +40,7 @@
      "klassisch": "geschlossen",
      "skating": "geschlossen",
      "km": 2.0,
-     "bemerkung": "Panzerplatte gut, Verbindungen nicht gut"
+     "bemerkung": ""
     },
     {
      "name": "Sektor Sortel: Sortel Loipe",
@@ -80,7 +80,7 @@
    "status": "offen",
    "zustand": "mittel",
    "report_date": "29.12.2026",
-   "report_time": "06:55"
+   "report_time": "08:02"
   },
   "heimenschwand": {
    "source": "MySwitzerland",
@@ -137,8 +137,8 @@
     "https://snow.myswitzerland.com/snow_reports/habkern-97/#picto-webcam"
    ],
    "last_snowfall": "23.11.2026",
-   "report_date": "28.12.2026",
-   "report_time": "07:55",
+   "report_date": "29.12.2026",
+   "report_time": "08:06",
    "open_cl": 11.0,
    "total_cl": 11.0,
    "open_sk": 11.0,
@@ -195,25 +195,10 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/grindelwald-jungfrau-region-228/"
    ],
-   "snow_low": 0,
-   "snow_low_alt": 1050,
-   "snow_top": 82,
-   "snow_top_alt": 2061,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/grindelwald-jungfrau-region-228/#picto-webcam"
    ],
-   "last_snowfall": "23.11.2026",
-   "report_date": "28.12.2026",
-   "report_time": "07:37",
-   "open_cl": 1.0,
-   "total_cl": 9.0,
-   "open_sk": 1.0,
-   "total_sk": 10.0,
-   "open_km": 1.0,
-   "total_km": 10.0,
-   "status": "offen",
-   "cond": "good",
-   "zustand": "gut"
+   "status": "keine Meldung"
   },
   "lauterbrunnen": {
    "source": "MySwitzerland",
@@ -511,13 +496,13 @@
    ],
    "snow_low": 47,
    "snow_low_alt": 1350,
-   "snow_top": 96,
+   "snow_top": 93,
    "snow_top_alt": 1600,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/goms-272/#picto-webcam"
    ],
    "report_date": "29.12.2026",
-   "report_time": "03:00",
+   "report_time": "08:05",
    "open_cl": 93.4,
    "total_cl": 100.2,
    "open_sk": 96.8,
@@ -533,24 +518,10 @@
    "urls": [
     "https://snow.myswitzerland.com/snow_reports/aletsch-arena-183/"
    ],
-   "snow_low": 58,
-   "snow_low_alt": 1950,
-   "snow_top": 77,
-   "snow_top_alt": 2500,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/aletsch-arena-183/#picto-webcam"
    ],
-   "report_date": "28.12.2026",
-   "report_time": "09:07",
-   "open_cl": 3.0,
-   "total_cl": 7.0,
-   "open_sk": 3.1,
-   "total_sk": 7.1,
-   "open_km": 3.1,
-   "total_km": 7.1,
-   "status": "offen",
-   "cond": "good",
-   "zustand": "gut"
+   "status": "keine Meldung"
   },
   "belalp": {
    "source": "MySwitzerland",
@@ -559,13 +530,13 @@
    ],
    "snow_low": 0,
    "snow_low_alt": 1322,
-   "snow_top": 94,
+   "snow_top": 92,
    "snow_top_alt": 2554,
    "webcams": [
     "https://snow.myswitzerland.com/snow_reports/blatten-belalp-81/#picto-webcam"
    ],
    "report_date": "29.12.2026",
-   "report_time": "04:02",
+   "report_time": "08:29",
    "open_cl": 0,
    "total_cl": 0,
    "open_sk": 0.0,
@@ -642,7 +613,7 @@
    ],
    "last_snowfall": "22.12.2026",
    "report_date": "29.12.2026",
-   "report_time": "07:15",
+   "report_time": "08:15",
    "open_cl": 0.0,
    "total_cl": 24.0,
    "open_sk": 0.0,
@@ -775,8 +746,8 @@
     "https://snow.myswitzerland.com/snow_reports/nax-mont-noble-8/#picto-webcam"
    ],
    "last_snowfall": "21.12.2026",
-   "report_date": "28.12.2026",
-   "report_time": "01:22",
+   "report_date": "29.12.2026",
+   "report_time": "08:48",
    "open_cl": 0.0,
    "total_cl": 3.0,
    "open_sk": 0.0,
@@ -844,7 +815,7 @@
     "https://snow.myswitzerland.com/snow_reports/verbier-132/#picto-webcam"
    ],
    "report_date": "29.12.2026",
-   "report_time": "05:10",
+   "report_time": "08:14",
    "open_cl": 5.0,
    "total_cl": 5.0,
    "open_sk": 5.0,
@@ -867,7 +838,7 @@
    ],
    "last_snowfall": "21.12.2026",
    "report_date": "29.12.2026",
-   "report_time": "04:02",
+   "report_time": "08:09",
    "open_cl": 0.0,
    "total_cl": 4.0,
    "open_sk": 0.0,
@@ -932,7 +903,7 @@
    ],
    "last_snowfall": "22.12.2026",
    "report_date": "29.12.2026",
-   "report_time": "04:02",
+   "report_time": "08:14",
    "open_cl": 10.3,
    "total_cl": 10.3,
    "open_sk": 10.3,
